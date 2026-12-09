@@ -1,0 +1,45 @@
+{
+  "passed": false,
+  "blockers": 4,
+  "majors": 2,
+  "issue_count": 6,
+  "issues": [
+    {
+      "gate": "number_order_changed",
+      "severity": "major",
+      "edit": "f1",
+      "detail": "the same numbers appear in a different order, which can swap their referents"
+    },
+    {
+      "gate": "polarity_changed",
+      "severity": "blocker",
+      "edit": "f2",
+      "detail": "negation count changed from 1 to 0"
+    },
+    {
+      "gate": "hedge_weakened",
+      "severity": "major",
+      "edit": "f3",
+      "detail": "hedging/attribution dropped from 1 to 0; the claim is now stronger than the source supports"
+    },
+    {
+      "gate": "span_not_in_source",
+      "severity": "blocker",
+      "edit": "f4",
+      "detail": "original text is not a literal substring of the source, so the edit cannot be applied or checked"
+    },
+    {
+      "gate": "polarity_changed",
+      "severity": "blocker",
+      "edit": "f4",
+      "detail": "negation count changed from 0 to 1"
+    },
+    {
+      "gate": "patch_failed",
+      "severity": "blocker",
+      "edit": null,
+      "detail": "edit f4: original text is not present in the source"
+    }
+  ],
+  "edits": 5
+}

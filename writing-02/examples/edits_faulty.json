@@ -1,0 +1,40 @@
+{
+  "edits": [
+    {
+      "id": "f1",
+      "type": "style",
+      "original": "41.2 ROUGE-L against 41.0",
+      "replacement": "41.0 ROUGE-L against 41.2",
+      "reason": "reorder for rhythm"
+    },
+    {
+      "id": "f2",
+      "type": "syntax",
+      "original": "but we did not measure this directly",
+      "replacement": "and we measured this directly",
+      "reason": "simplify"
+    },
+    {
+      "id": "f3",
+      "type": "register",
+      "original": "may improve throughput",
+      "replacement": "improves throughput",
+      "reason": "stronger verb"
+    },
+    {
+      "id": "f4",
+      "type": "clarity",
+      "original": "both approaches lose the ability",
+      "replacement": "both approaches fail to retain the ability",
+      "reason": "more precise"
+    },
+    {
+      "id": "f5",
+      "type": "grammar",
+      "original": "the cost grow quadratically with length",
+      "replacement": "the cost grows quadratically with length",
+      "reason": "agreement"
+    }
+  ],
+  "revised": "This text is not the patch result."
+}

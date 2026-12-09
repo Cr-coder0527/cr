@@ -1,0 +1,91 @@
+{
+  "schema": "academic-edit-patch/v1",
+  "case_id": null,
+  "status": "success",
+  "status_reason": "all deterministic gates passed",
+  "generated_at": "2026-12-09T11:21:49+00:00",
+  "edits": [
+    {
+      "id": "e1",
+      "type": "agreement",
+      "original": "the cost grow quadratically",
+      "replacement": "the cost grows quadratically",
+      "reason": "subject-verb agreement: cost is singular",
+      "start": 50
+    },
+    {
+      "id": "e2",
+      "type": "tense",
+      "original": "Previous work reduce this cost",
+      "replacement": "Previous work reduced this cost",
+      "reason": "past tense for reported prior work",
+      "start": 91
+    },
+    {
+      "id": "e3",
+      "type": "agreement",
+      "original": "both approach lose",
+      "replacement": "both approaches lose",
+      "reason": "plural noun after both",
+      "start": 187
+    },
+    {
+      "id": "e4",
+      "type": "agreement",
+      "original": "sparse attention reach 41.2 ROUGE-L",
+      "replacement": "sparse attention reaches 41.2 ROUGE-L",
+      "reason": "subject-verb agreement",
+      "start": 298
+    },
+    {
+      "id": "e5",
+      "type": "concision",
+      "original": "but we did not measure this directly",
+      "replacement": "although we did not measure this directly",
+      "reason": "concessive conjunction reads more precisely",
+      "start": 538
+    }
+  ],
+  "revised": "Dense attention compares every pair of tokens, so the cost grows quadratically with length. Previous work reduced this cost by truncating the context or by hashing tokens into buckets, but both approaches lose the ability to relate distant spans that share no surface form.\n\nOn the GovReport benchmark sparse attention reaches 41.2 ROUGE-L against 41.0 for dense attention while running in 38% of the wall-clock time. Memory use drops from 16 GB to 5 GB at 32k tokens.\n\nWe believe sparse attention may improve throughput on commodity hardware, although we did not measure this directly.\n",
+  "diff": {
+    "source_chars": 576,
+    "revised_chars": 587,
+    "source_words": 95,
+    "revised_words": 95,
+    "changed": true
+  },
+  "edit_types_used": [
+    "agreement",
+    "concision",
+    "tense"
+  ],
+  "uncertainty": [],
+  "verification": {
+    "passed": true,
+    "issue_count": 0,
+    "severity": {},
+    "gates": {},
+    "edit_count": 5
+  },
+  "verification_issues": [],
+  "change_log": [
+    {
+      "step": "edit",
+      "edits": 5
+    },
+    {
+      "step": "patch",
+      "applied": 5
+    },
+    {
+      "step": "check",
+      "issues": 0
+    }
+  ],
+  "deliverables": {
+    "revised_markdown": "revised.md",
+    "edits_json": "edits.json"
+  },
+  "output_contract": {},
+  "output_contract_status": {}
+}

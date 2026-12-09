@@ -1,0 +1,40 @@
+{
+  "edits": [
+    {
+      "id": "e1",
+      "type": "agreement",
+      "original": "the cost grow quadratically",
+      "replacement": "the cost grows quadratically",
+      "reason": "subject-verb agreement: cost is singular"
+    },
+    {
+      "id": "e2",
+      "type": "tense",
+      "original": "Previous work reduce this cost",
+      "replacement": "Previous work reduced this cost",
+      "reason": "past tense for reported prior work"
+    },
+    {
+      "id": "e3",
+      "type": "agreement",
+      "original": "both approach lose",
+      "replacement": "both approaches lose",
+      "reason": "plural noun after both"
+    },
+    {
+      "id": "e4",
+      "type": "agreement",
+      "original": "sparse attention reach 41.2 ROUGE-L",
+      "replacement": "sparse attention reaches 41.2 ROUGE-L",
+      "reason": "subject-verb agreement"
+    },
+    {
+      "id": "e5",
+      "type": "concision",
+      "original": "but we did not measure this directly",
+      "replacement": "although we did not measure this directly",
+      "reason": "concessive conjunction reads more precisely"
+    }
+  ],
+  "revised": "Dense attention compares every pair of tokens, so the cost grows quadratically with length. Previous work reduced this cost by truncating the context or by hashing tokens into buckets, but both approaches lose the ability to relate distant spans that share no surface form.\n\nOn the GovReport benchmark sparse attention reaches 41.2 ROUGE-L against 41.0 for dense attention while running in 38% of the wall-clock time. Memory use drops from 16 GB to 5 GB at 32k tokens.\n\nWe believe sparse attention may improve throughput on commodity hardware, although we did not measure this directly.\n"
+}
