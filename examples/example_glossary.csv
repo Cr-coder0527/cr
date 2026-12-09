@@ -1,0 +1,6 @@
+source_term,target_term,pos,scope,notes
+residual learning,残差学习,n,,He et al. 的固定译法
+residual function,残差函数,n,,与「未引用函数」相对
+residual net,残差网络,n,,可数，指具体网络实例
+VGG net,VGG 网络,n,,保留英文架构名
+underlying mapping,底层映射,n,,与 mapping 区分

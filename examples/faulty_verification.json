@@ -1,0 +1,87 @@
+{
+  "summary": {
+    "schema": "bilingual-translation-verification/v1",
+    "target_lang": "zh",
+    "translatable_paragraphs": 3,
+    "translated_paragraphs": 3,
+    "coverage_ratio": 1.0,
+    "min_coverage_required": 1.0,
+    "issue_count": 8,
+    "severity": {
+      "major": 5,
+      "blocker": 3
+    },
+    "gates": {
+      "citation": {
+        "blocker": 1
+      },
+      "glossary_violation": {
+        "major": 3
+      },
+      "length_ratio": {
+        "major": 1
+      },
+      "number": {
+        "blocker": 1
+      },
+      "percent": {
+        "major": 1
+      },
+      "untranslated": {
+        "blocker": 1
+      }
+    },
+    "length_ratio_median": 0.43,
+    "passed": false
+  },
+  "issues": [
+    {
+      "gate": "length_ratio",
+      "severity": "major",
+      "pid": "p0001",
+      "detail": "translation is only 0.14 of the source length (possible truncation)"
+    },
+    {
+      "gate": "number",
+      "severity": "blocker",
+      "pid": "p0002",
+      "detail": "1 numeric token(s) missing from the translation: 152"
+    },
+    {
+      "gate": "percent",
+      "severity": "major",
+      "pid": "p0002",
+      "detail": "source carries a percentage but the translation has no % sign"
+    },
+    {
+      "gate": "citation",
+      "severity": "blocker",
+      "pid": "p0002",
+      "detail": "1 citation marker(s) lost: [41]"
+    },
+    {
+      "gate": "untranslated",
+      "severity": "blocker",
+      "pid": "p0003",
+      "detail": "target text is identical to the source"
+    },
+    {
+      "gate": "glossary_violation",
+      "severity": "major",
+      "pid": "p0001",
+      "detail": "'residual learning' occurs 1x in the source but the locked rendering '残差学习' is missing from the translation"
+    },
+    {
+      "gate": "glossary_violation",
+      "severity": "major",
+      "pid": "p0001",
+      "detail": "'residual function' occurs 1x in the source but the locked rendering '残差函数' is missing from the translation"
+    },
+    {
+      "gate": "glossary_violation",
+      "severity": "major",
+      "pid": "p0003",
+      "detail": "'underlying mapping' occurs 1x in the source but the locked rendering '底层映射' is missing from the translation"
+    }
+  ]
+}

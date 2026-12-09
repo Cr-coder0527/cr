@@ -1,0 +1,14 @@
+{
+  "case_id": "example-0001",
+  "target_lang": "zh",
+  "input": {"text": "examples/example_input.txt"},
+  "output_contract": {
+    "translation": null,
+    "glossary": null,
+    "evidence": null,
+    "status": null,
+    "verification": null,
+    "uncertainty": null,
+    "change_log": null
+  }
+}

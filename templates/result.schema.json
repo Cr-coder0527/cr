@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bilingual-translation-result/v1",
+  "title": "Bilingual translation result",
+  "type": "object",
+  "required": ["schema", "case_id", "status", "translation", "verification"],
+  "properties": {
+    "schema": {"const": "bilingual-translation-result/v1"},
+    "case_id": {"type": ["string", "number", "null"]},
+    "status": {"enum": ["success", "partial", "failed"]},
+    "status_reason": {"type": "string"},
+    "generated_at": {"type": "string"},
+    "target_lang": {"type": "string"},
+    "source": {
+      "type": "object",
+      "properties": {
+        "path": {"type": ["string", "null"]},
+        "backend": {"type": ["string", "null"]},
+        "page_count": {"type": ["integer", "null"]},
+        "char_count": {"type": ["integer", "null"]},
+        "has_text_layer": {"type": ["boolean", "null"]},
+        "layout_hint": {"type": ["string", "null"]},
+        "two_column_pages": {"type": ["integer", "null"]},
+        "table_blocks": {"type": ["integer", "null"]},
+        "dropped_running_lines": {"type": ["integer", "null"]}
+      }
+    },
+    "translation": {
+      "type": "object",
+      "required": ["paragraph_count", "paragraphs"],
+      "properties": {
+        "paragraph_count": {"type": "integer"},
+        "translated_count": {"type": "integer"},
+        "paragraphs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["pid", "page", "role", "source", "target", "translated"],
+            "properties": {
+              "pid": {"type": "string", "pattern": "^p[0-9]{4}$"},
+              "page": {"type": "integer", "minimum": 1},
+              "role": {
+                "enum": ["title", "section_heading", "body", "caption",
+                         "table_header", "table_row", "reference", "footnote",
+                         "figure_text"]
+              },
+              "source": {"type": "string"},
+              "target": {"type": "string"},
+              "translated": {"type": "boolean"},
+              "status": {"type": "string"},
+              "evidence": {"type": "string"},
+              "anchor": {"type": "object"},
+              "uncertainty": {"type": ["object", "string"]}
+            }
+          }
+        }
+      }
+    },
+    "glossary": {"type": "array"},
+    "structural_elements": {"type": "object"},
+    "verification": {
+      "type": "object",
+      "required": ["passed", "coverage_ratio"],
+      "properties": {
+        "passed": {"type": "boolean"},
+        "coverage_ratio": {"type": "number", "minimum": 0, "maximum": 1},
+        "severity": {"type": "object"},
+        "gates": {"type": "object"},
+        "issue_count": {"type": "integer"}
+      }
+    },
+    "verification_issues": {"type": "array"},
+    "uncertainty": {"type": "array"},
+    "change_log": {"type": "array"},
+    "output_contract": {"type": ["object", "null"]},
+    "output_contract_status": {"type": "object"},
+    "deliverables": {"type": "object"},
+    "runtime_notes": {"type": "array"}
+  },
+  "additionalProperties": true
+}

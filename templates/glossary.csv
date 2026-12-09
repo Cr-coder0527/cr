@@ -1,0 +1,6 @@
+source_term,target_term,pos,scope,notes
+residual learning,残差学习,n,,one rendering document-wide
+identity mapping,恒等映射,n,,contrast with 残差映射
+plain network,普通网络,n,,the non-residual control network
+shortcut connection,捷径连接,n,,some sources use 跳跃连接; one choice only
+dropout,dropout,n,,kept in Latin script

@@ -1,0 +1,143 @@
+{
+  "schema": "bilingual-translation-result/v1",
+  "case_id": "example-0001",
+  "status": "success",
+  "status_reason": "all deterministic gates passed",
+  "target_lang": "zh",
+  "source": {
+    "path": "/Users/mayueyao/Desktop/zuoye/bohrium/pa01/submission/examples/example_input.txt",
+    "backend": "text",
+    "page_count": 1,
+    "char_count": 694,
+    "has_text_layer": true,
+    "layout_hint": "single_column_likely",
+    "two_column_pages": 0,
+    "table_blocks": 0,
+    "dropped_running_lines": 0
+  },
+  "glossary": [
+    {
+      "source_term": "residual learning",
+      "target_term": "残差学习",
+      "pos": "n",
+      "scope": [],
+      "notes": "He et al. 的固定译法"
+    },
+    {
+      "source_term": "residual function",
+      "target_term": "残差函数",
+      "pos": "n",
+      "scope": [],
+      "notes": "与「未引用函数」相对"
+    },
+    {
+      "source_term": "residual net",
+      "target_term": "残差网络",
+      "pos": "n",
+      "scope": [],
+      "notes": "可数，指具体网络实例"
+    },
+    {
+      "source_term": "VGG net",
+      "target_term": "VGG 网络",
+      "pos": "n",
+      "scope": [],
+      "notes": "保留英文架构名"
+    },
+    {
+      "source_term": "underlying mapping",
+      "target_term": "底层映射",
+      "pos": "n",
+      "scope": [],
+      "notes": "与 mapping 区分"
+    }
+  ],
+  "structural_elements": {},
+  "verification": {
+    "schema": "bilingual-translation-verification/v1",
+    "target_lang": "zh",
+    "translatable_paragraphs": 3,
+    "translated_paragraphs": 3,
+    "coverage_ratio": 1.0,
+    "min_coverage_required": 1.0,
+    "issue_count": 0,
+    "severity": {},
+    "gates": {},
+    "length_ratio_median": 0.415,
+    "passed": true
+  },
+  "uncertainty": [],
+  "change_log": [
+    {
+      "step": "bootstrap",
+      "note": "no repair round was recorded; run pass 1 only"
+    }
+  ],
+  "output_contract_status": {
+    "translation": "filled from translation",
+    "glossary": "filled from glossary",
+    "evidence": "filled from evidence",
+    "status": "filled from status",
+    "verification": "filled from verification",
+    "uncertainty": "filled from uncertainty",
+    "change_log": "filled from change_log"
+  },
+  "translation": {
+    "paragraph_count": 3,
+    "translated_count": 3,
+    "paragraphs": [
+      {
+        "pid": "p0001",
+        "page": 1,
+        "role": "body",
+        "source": "Deeper neural networks are more difficult to train. We present a residual learning framework to ease the training of networks that are substantially deeper than those used previously. We explicitly reformulate the layers as learning residual functions with reference to the layer inputs, instead of learning unreferenced functions.",
+        "target": "更深的神经网络更难训练。我们提出一个残差学习框架，以便训练那些比以往所用网络深得多的网络。我们明确地把各层重新表述为学习相对于层输入的残差函数，而不是学习未引用的函数。",
+        "translated": true,
+        "anchor": {
+          "page": 1,
+          "role": "body",
+          "top": 0.0,
+          "x0": 0.0,
+          "font_size": 10.0
+        },
+        "status": "translated",
+        "evidence": "page 1, body block 1 (abstract opening)"
+      },
+      {
+        "pid": "p0002",
+        "page": 1,
+        "role": "body",
+        "source": "On the ImageNet dataset we evaluate residual nets with a depth of up to 152 layers—8x deeper than VGG nets [41] but still having lower complexity. An ensemble of these residual nets achieves 3.57% error on the ImageNet test set.",
+        "target": "在 ImageNet 数据集上，我们评估了深度最高达 152 层的残差网络——比 VGG 网络 [41] 深 8 倍，但复杂度仍然更低。这些残差网络的集成在 ImageNet 测试集上取得 3.57% 的错误率。",
+        "translated": true,
+        "anchor": {
+          "page": 1,
+          "role": "body",
+          "top": 24.0,
+          "x0": 0.0,
+          "font_size": 10.0
+        },
+        "status": "translated",
+        "evidence": "page 1, body block 2 (evaluation setting)"
+      },
+      {
+        "pid": "p0003",
+        "page": 1,
+        "role": "body",
+        "source": "Formally, denoting the desired underlying mapping as H(x), we let the stacked nonlinear layers fit another mapping of F(x) := H(x) - x.",
+        "target": "形式上，将期望的底层映射记为 H(x)，我们让堆叠的非线性层去拟合另一个映射 F(x) := H(x) - x。",
+        "translated": true,
+        "anchor": {
+          "page": 1,
+          "role": "body",
+          "top": 48.0,
+          "x0": 0.0,
+          "font_size": 10.0
+        },
+        "status": "translated",
+        "evidence": "page 1, body block 3 (definition)"
+      }
+    ]
+  },
+  "_note": "ABRIDGED EXAMPLE OUTPUT. Produced by the run in examples/README.md from example_input.txt. This is a demonstration, not a formal case result."
+}
