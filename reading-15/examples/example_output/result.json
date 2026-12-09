@@ -1,0 +1,281 @@
+{
+  "schema": "evidence-bound-graph/v1",
+  "case_id": null,
+  "status": "success",
+  "status_reason": "all deterministic gates passed",
+  "generated_at": "2026-12-09T11:20:11+00:00",
+  "graph": {
+    "id": "sparse-attention",
+    "nodes": [
+      {
+        "id": "n_sparse",
+        "label": "sparse attention",
+        "type": "method",
+        "aliases": [
+          "sparse-attention"
+        ],
+        "evidence": {
+          "pid": "p0003",
+          "quote": "We introduce sparse attention, which attends to a fixed set of positions chosen by content rather than by distance.",
+          "page": 1
+        }
+      },
+      {
+        "id": "n_dense",
+        "label": "dense attention",
+        "type": "method",
+        "aliases": [],
+        "evidence": {
+          "pid": "p0005",
+          "quote": "Dense attention compares every pair of tokens, so the cost grows quadratically with length.",
+          "page": 1
+        }
+      },
+      {
+        "id": "n_gov",
+        "label": "GovReport",
+        "type": "dataset",
+        "aliases": [],
+        "evidence": {
+          "pid": "p0009",
+          "quote": "On the GovReport benchmark sparse attention reaches 41.2 ROUGE-L against 41.0 for dense attention",
+          "page": 1
+        }
+      },
+      {
+        "id": "n_rouge",
+        "label": "ROUGE-L",
+        "type": "metric",
+        "aliases": [],
+        "evidence": {
+          "pid": "p0009",
+          "quote": "sparse attention reaches 41.2 ROUGE-L against 41.0 for dense attention",
+          "page": 1
+        }
+      },
+      {
+        "id": "n_router",
+        "label": "router",
+        "type": "system",
+        "aliases": [
+          "routing network"
+        ],
+        "evidence": {
+          "pid": "p0007",
+          "quote": "We score each query against a learned routing network and keep the top 64 positions.",
+          "page": 1
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "source": "n_sparse",
+        "target": "n_gov",
+        "type": "evaluated_on",
+        "evidence": {
+          "pid": "p0009",
+          "quote": "On the GovReport benchmark sparse attention reaches 41.2 ROUGE-L against 41.0 for dense attention",
+          "page": 1
+        }
+      },
+      {
+        "id": "e2",
+        "source": "n_sparse",
+        "target": "n_rouge",
+        "type": "produces",
+        "evidence": {
+          "pid": "p0009",
+          "quote": "sparse attention reaches 41.2 ROUGE-L against 41.0 for dense attention",
+          "page": 1
+        }
+      },
+      {
+        "id": "e3",
+        "source": "n_sparse",
+        "target": "n_dense",
+        "type": "improves_over",
+        "evidence": {
+          "pid": "p0003",
+          "quote": "sparse attention matches dense attention quality while using 31% of the memory",
+          "page": 1
+        }
+      },
+      {
+        "id": "e4",
+        "source": "n_sparse",
+        "target": "n_router",
+        "type": "uses",
+        "evidence": {
+          "pid": "p0007",
+          "quote": "We score each query against a learned routing network and keep the top 64 positions.",
+          "page": 1
+        }
+      }
+    ],
+    "queries": [
+      {
+        "id": "q1",
+        "question": "Which benchmark was sparse attention evaluated on, and what score did it reach?",
+        "answer_node_ids": [
+          "n_gov",
+          "n_rouge"
+        ],
+        "answer": "GovReport, 41.2 ROUGE-L."
+      },
+      {
+        "id": "q2",
+        "question": "How does sparse attention compare with dense attention on memory?",
+        "answer_node_ids": [
+          "n_dense",
+          "n_sparse"
+        ],
+        "answer": "31% of dense attention's memory."
+      },
+      {
+        "id": "q3",
+        "question": "Which component selects the attended positions?",
+        "answer_node_ids": [
+          "n_router"
+        ],
+        "answer": "A learned routing network keeps the top 64 positions."
+      },
+      {
+        "id": "q4",
+        "question": "Does the paper report training wall-clock per token?",
+        "uncertain": true,
+        "answer": "Not reported in this excerpt; the paper reports end-to-end wall-clock only."
+      }
+    ]
+  },
+  "queries": [
+    {
+      "id": "q1",
+      "question": "Which benchmark was sparse attention evaluated on, and what score did it reach?",
+      "answer_node_ids": [
+        "n_gov",
+        "n_rouge"
+      ],
+      "answer": "GovReport, 41.2 ROUGE-L."
+    },
+    {
+      "id": "q2",
+      "question": "How does sparse attention compare with dense attention on memory?",
+      "answer_node_ids": [
+        "n_dense",
+        "n_sparse"
+      ],
+      "answer": "31% of dense attention's memory."
+    },
+    {
+      "id": "q3",
+      "question": "Which component selects the attended positions?",
+      "answer_node_ids": [
+        "n_router"
+      ],
+      "answer": "A learned routing network keeps the top 64 positions."
+    },
+    {
+      "id": "q4",
+      "question": "Does the paper report training wall-clock per token?",
+      "uncertain": true,
+      "answer": "Not reported in this excerpt; the paper reports end-to-end wall-clock only."
+    }
+  ],
+  "vocabulary": {
+    "node_types": [
+      "concept",
+      "conclusion",
+      "dataset",
+      "material",
+      "method",
+      "metric",
+      "researcher",
+      "system",
+      "task"
+    ],
+    "edge_types": [
+      "compares_with",
+      "contradicts",
+      "evaluated_on",
+      "improves_over",
+      "limited_by",
+      "outperforms",
+      "part_of",
+      "produces",
+      "requires",
+      "supports",
+      "uses"
+    ]
+  },
+  "evidence": {
+    "p0001": {
+      "page": 1,
+      "role": "body"
+    },
+    "p0002": {
+      "page": 1,
+      "role": "section_heading"
+    },
+    "p0003": {
+      "page": 1,
+      "role": "body"
+    },
+    "p0004": {
+      "page": 1,
+      "role": "section_heading"
+    },
+    "p0005": {
+      "page": 1,
+      "role": "body"
+    },
+    "p0006": {
+      "page": 1,
+      "role": "section_heading"
+    },
+    "p0007": {
+      "page": 1,
+      "role": "body"
+    },
+    "p0008": {
+      "page": 1,
+      "role": "section_heading"
+    },
+    "p0009": {
+      "page": 1,
+      "role": "body"
+    }
+  },
+  "uncertainty": [],
+  "verification": {
+    "passed": true,
+    "issue_count": 0,
+    "severity": {},
+    "gates": {},
+    "nodes": 5,
+    "edges": 4,
+    "queries": 4
+  },
+  "verification_issues": [],
+  "change_log": [
+    {
+      "step": "parse",
+      "paragraphs": 9
+    },
+    {
+      "step": "extract",
+      "nodes": 5,
+      "edges": 4
+    },
+    {
+      "step": "validate",
+      "issues": 0
+    }
+  ],
+  "deliverables": {
+    "graph_json": "graph.json",
+    "report_markdown": "report.md"
+  },
+  "output_contract": {},
+  "output_contract_status": {}
+}

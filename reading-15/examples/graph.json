@@ -1,0 +1,135 @@
+{
+  "id": "sparse-attention",
+  "nodes": [
+    {
+      "id": "n_sparse",
+      "label": "sparse attention",
+      "type": "method",
+      "aliases": [
+        "sparse-attention"
+      ],
+      "evidence": {
+        "pid": "p0003",
+        "quote": "We introduce sparse attention, which attends to a fixed set of positions chosen by content rather than by distance."
+      }
+    },
+    {
+      "id": "n_dense",
+      "label": "dense attention",
+      "type": "method",
+      "aliases": [],
+      "evidence": {
+        "pid": "p0005",
+        "quote": "Dense attention compares every pair of tokens, so the cost grows quadratically with length."
+      }
+    },
+    {
+      "id": "n_gov",
+      "label": "GovReport",
+      "type": "dataset",
+      "aliases": [],
+      "evidence": {
+        "pid": "p0009",
+        "quote": "On the GovReport benchmark sparse attention reaches 41.2 ROUGE-L against 41.0 for dense attention"
+      }
+    },
+    {
+      "id": "n_rouge",
+      "label": "ROUGE-L",
+      "type": "metric",
+      "aliases": [],
+      "evidence": {
+        "pid": "p0009",
+        "quote": "sparse attention reaches 41.2 ROUGE-L against 41.0 for dense attention"
+      }
+    },
+    {
+      "id": "n_router",
+      "label": "router",
+      "type": "system",
+      "aliases": [
+        "routing network"
+      ],
+      "evidence": {
+        "pid": "p0007",
+        "quote": "We score each query against a learned routing network and keep the top 64 positions."
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "n_sparse",
+      "target": "n_gov",
+      "type": "evaluated_on",
+      "evidence": {
+        "pid": "p0009",
+        "quote": "On the GovReport benchmark sparse attention reaches 41.2 ROUGE-L against 41.0 for dense attention"
+      }
+    },
+    {
+      "id": "e2",
+      "source": "n_sparse",
+      "target": "n_rouge",
+      "type": "produces",
+      "evidence": {
+        "pid": "p0009",
+        "quote": "sparse attention reaches 41.2 ROUGE-L against 41.0 for dense attention"
+      }
+    },
+    {
+      "id": "e3",
+      "source": "n_sparse",
+      "target": "n_dense",
+      "type": "improves_over",
+      "evidence": {
+        "pid": "p0003",
+        "quote": "sparse attention matches dense attention quality while using 31% of the memory"
+      }
+    },
+    {
+      "id": "e4",
+      "source": "n_sparse",
+      "target": "n_router",
+      "type": "uses",
+      "evidence": {
+        "pid": "p0007",
+        "quote": "We score each query against a learned routing network and keep the top 64 positions."
+      }
+    }
+  ],
+  "queries": [
+    {
+      "id": "q1",
+      "question": "Which benchmark was sparse attention evaluated on, and what score did it reach?",
+      "answer_node_ids": [
+        "n_gov",
+        "n_rouge"
+      ],
+      "answer": "GovReport, 41.2 ROUGE-L."
+    },
+    {
+      "id": "q2",
+      "question": "How does sparse attention compare with dense attention on memory?",
+      "answer_node_ids": [
+        "n_dense",
+        "n_sparse"
+      ],
+      "answer": "31% of dense attention's memory."
+    },
+    {
+      "id": "q3",
+      "question": "Which component selects the attended positions?",
+      "answer_node_ids": [
+        "n_router"
+      ],
+      "answer": "A learned routing network keeps the top 64 positions."
+    },
+    {
+      "id": "q4",
+      "question": "Does the paper report training wall-clock per token?",
+      "uncertain": true,
+      "answer": "Not reported in this excerpt; the paper reports end-to-end wall-clock only."
+    }
+  ]
+}

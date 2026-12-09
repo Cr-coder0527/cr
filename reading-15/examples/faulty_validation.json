@@ -1,0 +1,71 @@
+{
+  "passed": false,
+  "blockers": 3,
+  "majors": 3,
+  "issue_count": 6,
+  "severity": {
+    "major": 3,
+    "blocker": 3
+  },
+  "gates": {
+    "node_type_out_of_vocab": {
+      "major": 1
+    },
+    "label_not_in_evidence": {
+      "blocker": 1
+    },
+    "duplicate_label": {
+      "major": 1
+    },
+    "evidence_not_literal": {
+      "blocker": 1
+    },
+    "edge_dangling": {
+      "blocker": 1
+    },
+    "too_few_queries": {
+      "major": 1
+    }
+  },
+  "issues": [
+    {
+      "gate": "node_type_out_of_vocab",
+      "severity": "major",
+      "where": "n_sparse",
+      "detail": "type `technique` not in ['concept', 'conclusion', 'dataset', 'material', 'method', 'metric', 'researcher', 'system', 'task']"
+    },
+    {
+      "gate": "label_not_in_evidence",
+      "severity": "blocker",
+      "where": "n_bert",
+      "detail": "label 'BERT' does not appear in the cited paragraph; it may be knowledge from the field rather than from this paper"
+    },
+    {
+      "gate": "duplicate_label",
+      "severity": "major",
+      "where": "n_dup",
+      "detail": "label duplicates n_sparse; merge it or record the alias"
+    },
+    {
+      "gate": "evidence_not_literal",
+      "severity": "blocker",
+      "where": "e1",
+      "detail": "p0009: quote is not a literal substring of the cited paragraph: 'We evaluate sparse attention on GovReport and find a large gain over the baselin'"
+    },
+    {
+      "gate": "edge_dangling",
+      "severity": "blocker",
+      "where": "e9",
+      "detail": "target node 'n_missing' does not exist"
+    },
+    {
+      "gate": "too_few_queries",
+      "severity": "major",
+      "where": "queries",
+      "detail": "2 query/queries provided; at least 3 are required"
+    }
+  ],
+  "nodes": 7,
+  "edges": 5,
+  "queries": 2
+}
