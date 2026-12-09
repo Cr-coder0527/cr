@@ -1,0 +1,66 @@
+{
+  "references": [
+    {
+      "key": "vaswani2017",
+      "type": "inproceedings",
+      "title": "Attention is all you need",
+      "authors": [
+        "A. Vaswani",
+        "N. Shazeer",
+        "N. Parmar",
+        "J. Uszkoreit",
+        "L. Jones"
+      ],
+      "year": 2017,
+      "venue": "NeurIPS"
+    },
+    {
+      "key": "beltagy2020",
+      "type": "preprint",
+      "title": "Longformer: The long-document transformer",
+      "authors": [
+        "J. Beltagy",
+        "M. E. Peters",
+        "A. Cohan"
+      ],
+      "year": 2020,
+      "venue": "arXiv:2004.05150",
+      "url": "https://arxiv.org/abs/2004.05150"
+    },
+    {
+      "key": "zaheer2020",
+      "type": "inproceedings",
+      "title": "Big Bird: Transformers for longer sequences",
+      "authors": [
+        "M. Zaheer",
+        "G. Guruganesh",
+        "A. Dubey"
+      ],
+      "year": 2020,
+      "venue": "NeurIPS"
+    }
+  ],
+  "citations": [
+    {
+      "marker": "[1]",
+      "key": "vaswani2017",
+      "numbers": [
+        1
+      ]
+    },
+    {
+      "marker": "[2]",
+      "key": "beltagy2020",
+      "numbers": [
+        2
+      ]
+    },
+    {
+      "marker": "[3]",
+      "key": "zaheer2020",
+      "numbers": [
+        3
+      ]
+    }
+  ]
+}

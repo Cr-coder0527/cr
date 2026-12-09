@@ -1,0 +1,11 @@
+Sparse Attention for Long Documents
+
+Dense attention compares every pair of tokens, so the cost grows quadratically with length [1]. Prior work reduced this cost by truncating the context [2] or by hashing tokens into buckets [5], but both approaches lose the ability to relate distant spans that share no surface form.
+
+References
+
+[1] A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. N. Gomez, L. Kaiser, and I. Polosukhin. Attention is all you need. NeurIPS, 2017.
+
+[2] J. Beltagy, M. E. Peters, and A. Cohan. Longformer: The long-document transformer. arXiv:2004.05150, 2020.
+
+[3] M. Zaheer, G. Guruganesh, A. Dubey, J. Ainslie, C. Alberti, S. Ontanon, P. Pham, A. Ravula, Q. Wang, L. Yang, and A. Ahmed. Big bird: Transformers for longer sequences. NeurIPS, 2020.

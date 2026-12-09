@@ -1,0 +1,123 @@
+{
+  "passed": false,
+  "blockers": 5,
+  "majors": 7,
+  "issue_count": 13,
+  "gates": {
+    "marker_not_in_text": {
+      "blocker": 2
+    },
+    "citation_dangling": {
+      "blocker": 1
+    },
+    "citation_unresolved": {
+      "blocker": 1
+    },
+    "numbering_gap": {
+      "major": 1
+    },
+    "orphan_reference": {
+      "major": 2
+    },
+    "duplicate_reference": {
+      "major": 1
+    },
+    "missing_metadata": {
+      "major": 1
+    },
+    "type_out_of_vocab": {
+      "major": 1
+    },
+    "reference_list_missing": {
+      "blocker": 1
+    },
+    "reference_list_orphan": {
+      "major": 1
+    },
+    "bibtex_unknown_type": {
+      "minor": 1
+    }
+  },
+  "issues": [
+    {
+      "gate": "marker_not_in_text",
+      "severity": "blocker",
+      "where": "[3]",
+      "detail": "citation marker does not appear in the manuscript body"
+    },
+    {
+      "gate": "citation_dangling",
+      "severity": "blocker",
+      "where": "[3]",
+      "detail": "citation points at key `zaheer2020x` which is not in the library"
+    },
+    {
+      "gate": "marker_not_in_text",
+      "severity": "blocker",
+      "where": "[3]",
+      "detail": "citation marker does not appear in the manuscript body"
+    },
+    {
+      "gate": "citation_unresolved",
+      "severity": "blocker",
+      "where": "[5]",
+      "detail": "marker [5] appears in the manuscript but is mapped to no reference"
+    },
+    {
+      "gate": "numbering_gap",
+      "severity": "major",
+      "where": "body",
+      "detail": "numeric citation numbering skips [3, 4]"
+    },
+    {
+      "gate": "orphan_reference",
+      "severity": "major",
+      "where": "vaswani2017preprint",
+      "detail": "entry is never cited in the body; drop it or cite it"
+    },
+    {
+      "gate": "orphan_reference",
+      "severity": "major",
+      "where": "orphan2019",
+      "detail": "entry is never cited in the body; drop it or cite it"
+    },
+    {
+      "gate": "duplicate_reference",
+      "severity": "major",
+      "where": "vaswani2017preprint",
+      "detail": "same normalised title+year as `vaswani2017` (preprint vs proceedings are common here)"
+    },
+    {
+      "gate": "missing_metadata",
+      "severity": "major",
+      "where": "orphan2019",
+      "detail": "`year` is empty"
+    },
+    {
+      "gate": "type_out_of_vocab",
+      "severity": "major",
+      "where": "orphan2019",
+      "detail": "entry type `website` not in ['article', 'book', 'incollection', 'inproceedings', 'misc', 'phdthesis', 'preprint', 'techreport']"
+    },
+    {
+      "gate": "reference_list_missing",
+      "severity": "blocker",
+      "where": "[5]",
+      "detail": "cited in the body but absent from the document's reference list"
+    },
+    {
+      "gate": "reference_list_orphan",
+      "severity": "major",
+      "where": "[3]",
+      "detail": "listed in the reference list but never cited in the body"
+    },
+    {
+      "gate": "bibtex_unknown_type",
+      "severity": "minor",
+      "where": "orphan2019",
+      "detail": "unknown entry type @website"
+    }
+  ],
+  "references": 5,
+  "citations": 4
+}
