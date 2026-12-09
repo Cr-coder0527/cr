@@ -3,7 +3,7 @@
   "case_id": "example-reading-01",
   "status": "success",
   "status_reason": "all deterministic gates passed",
-  "generated_at": "2026-12-09T11:16:11+00:00",
+  "generated_at": "2026-12-09T13:59:44+00:00",
   "source": {
     "path": "/Users/mayueyao/Desktop/zuoye/bohrium/skills/reading-01/examples/example_input.txt",
     "backend": "text",
@@ -36,7 +36,7 @@
         "pid": "p0001",
         "order": 1,
         "page": 1,
-        "role": "body",
+        "role": "title",
         "text": "Sparse Attention for Long Documents",
         "char_count": 35,
         "line_count": 1,
@@ -137,7 +137,7 @@
   "evidence": {
     "p0001": {
       "page": 1,
-      "role": "body",
+      "role": "title",
       "bbox": {
         "x0": 0.0,
         "x1": 612.0,
@@ -204,7 +204,7 @@
       "pid": "p0001",
       "order": 1,
       "page": 1,
-      "role": "body",
+      "role": "title",
       "text": "Sparse Attention for Long Documents",
       "char_count": 35,
       "line_count": 1,

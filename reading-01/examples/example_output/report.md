@@ -10,8 +10,9 @@
 
 ## Role distribution
 
+- `title`: 1
 - `section_heading`: 2
-- `body`: 3
+- `body`: 2
 
 ## Gates
 

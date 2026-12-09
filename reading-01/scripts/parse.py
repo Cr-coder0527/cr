@@ -47,18 +47,14 @@ SCHEMA = "paper-structure/v1"
 
 ROLE_ORDER = {
     "title": 0,
-    "byline": 1,
-    "section_heading": 2,
-    "body": 3,
-    "caption": 4,
-    "table_header": 5,
-    "table_row": 6,
-    "table_cell": 7,
-    "equation": 8,
-    "equation_number": 9,
-    "footnote": 10,
-    "figure_text": 11,
-    "reference": 12,
+    "section_heading": 1,
+    "body": 2,
+    "caption": 3,
+    "table_header": 4,
+    "table_row": 5,
+    "footnote": 6,
+    "figure_text": 7,
+    "reference": 8,
 }
 
 SECTION_NUMBER_RE = re.compile(r"^\s*(\d+(?:\.\d+){0,3})\.?\s+(\S.*)$")
