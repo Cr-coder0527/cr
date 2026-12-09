@@ -1,0 +1,13 @@
+model: sparse-attention
+hidden_dim: 512
+num_heads: 8
+top_k: 64
+optimizer: adamw
+learning_rate: 3e-4
+weight_decay: 0.01
+batch_size: 32
+max_epochs: 200
+warmup_steps: 4000
+seed: 1337
+dataset: govreport
+max_tokens: 32768

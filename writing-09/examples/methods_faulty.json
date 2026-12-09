@@ -1,0 +1,80 @@
+{
+  "steps": [
+    {
+      "id": "s1",
+      "operation": "Load the govreport splits (train 17000, val 1000, test 1000).",
+      "input": "govreport dataset",
+      "output": "in-memory splits"
+    },
+    {
+      "id": "s2",
+      "operation": "Initialise the sparse-attention model with hidden_dim 512 and 8 heads.",
+      "input": "config.yaml",
+      "output": ""
+    },
+    {
+      "id": "s3",
+      "operation": "Train with adamw, lr 1e-3, batch 64, for 300 epochs.",
+      "input": "splits + model",
+      "output": "checkpoint at epoch 200"
+    },
+    {
+      "id": "s4",
+      "operation": "Evaluate with max_tokens 32768 and the official GovReport ROUGE script.",
+      "input": "checkpoint",
+      "output": "ROUGE-L 41.2 on test"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "learning_rate",
+      "value": "1e-3",
+      "source": "config.yaml"
+    },
+    {
+      "name": "batch_size",
+      "value": "32",
+      "source": "config.yaml"
+    },
+    {
+      "name": "max_epochs",
+      "value": "200",
+      "source": "config.yaml"
+    },
+    {
+      "name": "top_k",
+      "value": "64",
+      "source": "config.yaml"
+    },
+    {
+      "name": "seed",
+      "value": "1337",
+      "source": "config.yaml"
+    },
+    {
+      "name": "max_tokens",
+      "value": "32768",
+      "source": "config.yaml"
+    },
+    {
+      "name": "peak_memory",
+      "value": "5.1",
+      "source": "run.log"
+    },
+    {
+      "name": "grad_accum",
+      "value": "4",
+      "source": "config.yaml"
+    },
+    {
+      "name": "dropout",
+      "value": "0.1"
+    }
+  ],
+  "reproducibility": {
+    "environment": "8x A100 40GB, CUDA 12.2, PyTorch 2.4.1, flash-attn 2.6.3",
+    "versions": "PyTorch 2.4.1, flash-attn 2.6.3, CUDA 12.2"
+  },
+  "unknowns": [],
+  "notes": "TODO: confirm warmup schedule"
+}

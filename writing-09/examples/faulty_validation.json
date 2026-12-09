@@ -1,0 +1,90 @@
+{
+  "passed": false,
+  "blockers": 6,
+  "majors": 3,
+  "issue_count": 10,
+  "gates": {
+    "step_missing_field": {
+      "blocker": 1
+    },
+    "value_not_in_source": {
+      "blocker": 5
+    },
+    "param_missing_source": {
+      "major": 1
+    },
+    "reproducibility_incomplete": {
+      "major": 1
+    },
+    "no_unknowns_reported": {
+      "minor": 1
+    },
+    "placeholder_left": {
+      "major": 1
+    }
+  },
+  "issues": [
+    {
+      "gate": "step_missing_field",
+      "severity": "blocker",
+      "where": "s2",
+      "detail": "step has no `output`"
+    },
+    {
+      "gate": "value_not_in_source",
+      "severity": "blocker",
+      "where": "s3",
+      "detail": "`operation` contains '1e-3', which appears in no supplied config, log or note"
+    },
+    {
+      "gate": "value_not_in_source",
+      "severity": "blocker",
+      "where": "s3",
+      "detail": "`operation` contains '300', which appears in no supplied config, log or note"
+    },
+    {
+      "gate": "value_not_in_source",
+      "severity": "blocker",
+      "where": "learning_rate",
+      "detail": "value '1e-3' does not appear in the supplied material"
+    },
+    {
+      "gate": "value_not_in_source",
+      "severity": "blocker",
+      "where": "grad_accum",
+      "detail": "value '4' does not appear in the supplied material"
+    },
+    {
+      "gate": "value_not_in_source",
+      "severity": "blocker",
+      "where": "dropout",
+      "detail": "value '0.1' does not appear in the supplied material"
+    },
+    {
+      "gate": "param_missing_source",
+      "severity": "major",
+      "where": "dropout",
+      "detail": "parameter does not say which file it came from"
+    },
+    {
+      "gate": "reproducibility_incomplete",
+      "severity": "major",
+      "where": "reproducibility",
+      "detail": "`command` is missing; a reader cannot rebuild the run"
+    },
+    {
+      "gate": "no_unknowns_reported",
+      "severity": "minor",
+      "where": "unknowns",
+      "detail": "no gaps were reported; a methods section with no unknowns is rare and usually means the gaps were smoothed over"
+    },
+    {
+      "gate": "placeholder_left",
+      "severity": "major",
+      "where": "TODO",
+      "detail": "unresolved placeholder in the draft"
+    }
+  ],
+  "steps": 4,
+  "parameters": 9
+}

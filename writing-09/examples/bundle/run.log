@@ -1,0 +1,5 @@
+[2026-12-01 10:02:11] loading dataset govreport (train=17000, val=1000, test=1000)
+[2026-12-01 10:03:40] model params: 41.2M
+[2026-12-01 10:03:41] optimizer adamw lr=3e-4 wd=0.01 batch=32 grad_accum=2
+[2026-12-01 11:20:02] epoch 200/200 loss=1.84 val_rouge_l=41.2
+[2026-12-01 11:20:05] peak memory 5.1 GB at max_tokens=32768
