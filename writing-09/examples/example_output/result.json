@@ -3,7 +3,7 @@
   "case_id": null,
   "status": "success",
   "status_reason": "all deterministic gates passed",
-  "generated_at": "2026-12-09T11:24:35+00:00",
+  "generated_at": "2026-12-09T11:54:33+00:00",
   "draft": {
     "steps": [
       {
@@ -81,7 +81,7 @@
   "source_files": [
     "config.yaml",
     "notes.md",
-    "run.log"
+    "run_stdout.txt"
   ],
   "available_numbers": [
     "0.01",

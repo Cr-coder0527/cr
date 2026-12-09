@@ -2,7 +2,7 @@
 
 - status: **success** — all deterministic gates passed
 - steps: 4 · parameters: 7 · unknowns: 2
-- source files: config.yaml, notes.md, run.log
+- source files: config.yaml, notes.md, run_stdout.txt
 
 ## Gates
 

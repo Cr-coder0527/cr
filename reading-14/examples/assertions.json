@@ -1,0 +1,113 @@
+[
+  {
+    "id": "a01",
+    "text": "Residual learning makes substantially deeper networks easier to train.",
+    "predicate": "enables",
+    "subject": "residual learning framework",
+    "object": "training of substantially deeper networks",
+    "pid": "p0001",
+    "quote": "We present a residual learning framework to ease the training of networks that are substantially deeper than those used previously.",
+    "source": {
+      "title": "Deep Residual Learning for Image Recognition",
+      "authors": [
+        "Kaiming He",
+        "Xiangyu Zhang",
+        "Shaoqing Ren",
+        "Jian Sun"
+      ],
+      "year": 2016,
+      "id": "arXiv:1512.03385"
+    }
+  },
+  {
+    "id": "a02",
+    "text": "Residual nets reach a depth of 152 layers, 8x deeper than VGG nets.",
+    "predicate": "measured_on",
+    "subject": "residual nets",
+    "object": "152 layers depth",
+    "pid": "p0002",
+    "quote": "we evaluate residual nets with a depth of up to 152 layers, 8x deeper than VGG nets",
+    "source": {
+      "title": "Deep Residual Learning for Image Recognition",
+      "id": "arXiv:1512.03385"
+    }
+  },
+  {
+    "id": "a03",
+    "text": "An ensemble of residual nets achieves 3.57% error on the ImageNet test set.",
+    "predicate": "measured_on",
+    "subject": "ensemble of residual nets",
+    "object": "3.57% error on ImageNet",
+    "pid": "p0002",
+    "quote": "An ensemble of these residual nets achieves 3.57% error on the ImageNet test set.",
+    "source": {
+      "title": "Deep Residual Learning for Image Recognition",
+      "id": "arXiv:1512.03385"
+    }
+  },
+  {
+    "id": "a04",
+    "text": "Residual nets achieve 2.1% error on the ImageNet test set.",
+    "predicate": "measured_on",
+    "subject": "residual nets",
+    "object": "2.1% error",
+    "pid": "p0002",
+    "quote": "An ensemble of these residual nets achieves 3.57% error on the ImageNet test set.",
+    "source": {
+      "title": "Deep Residual Learning for Image Recognition",
+      "id": "arXiv:1512.03385"
+    }
+  },
+  {
+    "id": "a05",
+    "text": "Residual mapping is easier to optimize than the unreferenced mapping.",
+    "predicate": "improves",
+    "subject": "residual mapping",
+    "object": "optimization difficulty",
+    "pid": "p0001",
+    "quote": "Deeper neural networks are more difficult to train.",
+    "source": {
+      "title": "Deep Residual Learning for Image Recognition",
+      "id": "arXiv:1512.03385"
+    }
+  },
+  {
+    "id": "a06",
+    "text": "Residual nets reach 1000 layers on ImageNet.",
+    "predicate": "measured_on",
+    "subject": "residual nets",
+    "object": "1000 layers",
+    "pid": "p0002",
+    "quote": "On the ImageNet dataset we evaluate residual nets with a depth of up to 152 layers, 8x deeper than VGG nets but still having lower complexity.",
+    "source": {
+      "title": "Deep Residual Learning for Image Recognition",
+      "id": "arXiv:1512.03385"
+    }
+  },
+  {
+    "id": "a07",
+    "text": "The authors report a 40% memory saving from sparse attention.",
+    "predicate": "reduces",
+    "subject": "sparse attention",
+    "object": "memory use",
+    "pid": "p0002",
+    "quote": "An ensemble of these residual nets achieves 3.57% error on the ImageNet test set.",
+    "source": {
+      "title": "Deep Residual Learning for Image Recognition",
+      "id": "arXiv:1512.03385"
+    }
+  },
+  {
+    "id": "a08",
+    "text": "Residual learning was introduced in 2010 by He et al.",
+    "predicate": "enables",
+    "subject": "residual learning",
+    "object": "2010 introduction",
+    "pid": "p0001",
+    "quote": "Residual learning was first introduced by He et al. in 2010 and has since become standard practice.",
+    "source": {
+      "title": "Deep Residual Learning for Image Recognition",
+      "id": "arXiv:1512.03385"
+    }
+  }
+]

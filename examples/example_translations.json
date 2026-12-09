@@ -1,0 +1,26 @@
+[
+  {
+    "pid": "p0001",
+    "page": 1,
+    "role": "body",
+    "target": "更深的神经网络更难训练。我们提出一个残差学习框架，以便训练那些比以往所用网络深得多的网络。我们明确地把各层重新表述为学习相对于层输入的残差函数，而不是学习未引用的函数。",
+    "status": "translated",
+    "evidence": "page 1, body block 1 (abstract opening)"
+  },
+  {
+    "pid": "p0002",
+    "page": 1,
+    "role": "body",
+    "target": "在 ImageNet 数据集上，我们评估了深度最高达 152 层的残差网络——比 VGG 网络 [41] 深 8 倍，但复杂度仍然更低。这些残差网络的集成在 ImageNet 测试集上取得 3.57% 的错误率。",
+    "status": "translated",
+    "evidence": "page 1, body block 2 (evaluation setting)"
+  },
+  {
+    "pid": "p0003",
+    "page": 1,
+    "role": "body",
+    "target": "形式上，将期望的底层映射记为 H(x)，我们让堆叠的非线性层去拟合另一个映射 F(x) := H(x) - x。",
+    "status": "translated",
+    "evidence": "page 1, body block 3 (definition)"
+  }
+]

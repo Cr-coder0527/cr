@@ -309,13 +309,23 @@ def render_report(result):
 
 
 def load_assertions(path):
-    rows = read_jsonl(path)
-    if rows:
-        return rows
-    # also accept {"assertions": [...]}
-    payload = read_json(path, default={}) or {}
+    """Load assertions from JSONL or from a JSON array / {"assertions": [...]}.
+
+    A pretty-printed JSON array cannot be read line by line: `json.dump(indent=2)`
+    puts every array element on its own line, so a bare `"Jian Sun"` inside an
+    `authors` list parses as a JSON string and would be treated as an assertion.
+    JSONL is therefore only parsed as JSONL when the extension says so, and every
+    row must be an object.
+    """
+    if path.lower().endswith(".jsonl"):
+        rows = [r for r in read_jsonl(path) if isinstance(r, dict)]
+        if rows:
+            return rows
+    payload = read_json(path, default=[])
+    if isinstance(payload, list):
+        return [r for r in payload if isinstance(r, dict)]
     if isinstance(payload, dict) and isinstance(payload.get("assertions"), list):
-        return payload["assertions"]
+        return [r for r in payload["assertions"] if isinstance(r, dict)]
     return []
 
 

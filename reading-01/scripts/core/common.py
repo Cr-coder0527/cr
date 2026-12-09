@@ -79,6 +79,11 @@ CITE_AUTHOR_YEAR_RE = re.compile(
 )
 
 # Math-ish tokens: TeX delimiters, sub/superscripts, Greek, operator runs.
+NEGATION_EN = re.compile(
+    r"(?i)\b(?:not|no|none|never|neither|nor|without|cannot|can't|"
+    r"fail(?:ed|s|ure)?|lack(?:s|ed)?|absence|absent|unable|"
+    r"unlikely|insignificant|non-?significant|no\s+longer|rather than)\b"
+)
 NEGATION_ZH = re.compile(
     r"不|未|无|非|没|缺乏|未见|并未|不能|无法|并非|而非|没有|否"
 )

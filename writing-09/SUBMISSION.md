@@ -48,7 +48,7 @@ faulty: passed=False steps=4 params=9 blockers=6 majors=3
         no_unknowns_reported   未列出任何缺口
 ```
 
-干净集的参数表 7 条**全部**能在 `config.yaml` / `run.log` 里逐条对上。
+干净集的参数表 7 条**全部**能在 `config.yaml` / `run_stdout.txt` 里逐条对上。
 
 **不声称的**：不判定步骤本身是否正确，只保证"完整且可溯源"；
 方法优劣由平台固定案例与人工评审判断。
@@ -60,6 +60,6 @@ SKILL.md                 运行手册
 scripts/methods.py       prepare / check / emit
 scripts/core/common.py   数值 token 语法
 reference/gates.md       每道闸门的规则与盲区
-examples/bundle/         真实形态的 config.yaml + run.log + notes.md
+examples/bundle/         真实形态的 config.yaml + run_stdout.txt + notes.md
 examples/                干净草稿 + 故障草稿 + 真实校验报告
 ```

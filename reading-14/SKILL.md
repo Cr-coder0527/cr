@@ -38,7 +38,7 @@ On top of that, three checks catch the failure that survives a real quote:
 # 1. build the paragraph model the pids refer to (deterministic, no model)
 python3 scripts/build.py prepare --input /input/paper.pdf --case /input/case.json
 
-# 2. model writes work/assertions.jsonl  (one JSON object per assertion)
+# 2. model writes work/assertions.json (or .jsonl) — one object per assertion
 
 # 3. check every assertion against the model
 python3 scripts/build.py validate            # exit 0 = no blockers

@@ -4,8 +4,8 @@ Two runnable demonstrations of the same pipeline:
 
 | Run | Fixture | Result |
 | --- | --- | --- |
-| A — clean | `example_input.txt` + `example_translations.jsonl` | `passed: true`, 0 issues |
-| B — faulty | `example_input.txt` + `example_translations_faulty.jsonl` | `passed: false`, 3 blockers + 5 major |
+| A — clean | `example_input.txt` + `example_translations.json` | `passed: true`, 0 issues |
+| B — faulty | `example_input.txt` + `example_translations_faulty.json` | `passed: false`, 3 blockers + 5 major |
 
 Run B exists because a quality report that never fires proves nothing. B tells
 you exactly what the gates catch.
@@ -25,7 +25,7 @@ mkdir -p "$WORK_DIR"
 
 python3 scripts/run_all.py prepare --input examples/example_input.txt
 cp examples/example_glossary.csv "$WORK_DIR/glossary.csv"
-cp examples/example_translations.jsonl "$WORK_DIR/translations.jsonl"
+cp examples/example_translations.json "$WORK_DIR/translations.jsonl"
 python3 scripts/run_all.py check --target-lang zh
 python3 scripts/run_all.py emit --case examples/example_case.json --out-dir "$OUTPUT_DIR"
 ```
@@ -50,7 +50,7 @@ Outputs kept in this directory:
 Same prepare step, then swap in the deliberately broken translations:
 
 ```bash
-cp examples/example_translations_faulty.jsonl "$WORK_DIR/translations.jsonl"
+cp examples/example_translations_faulty.json "$WORK_DIR/translations.jsonl"
 python3 scripts/run_all.py check --target-lang zh
 ```
 
@@ -89,8 +89,8 @@ Full machine report: `faulty_verification.json`.
 | `example_input.txt` | the source excerpt (a text file, which the extractor treats like a one-page PDF) |
 | `example_case.json` | a `case.json` with the same `output_contract` shape the platform uses |
 | `example_glossary.csv` | five locked terms, in the exact CSV format |
-| `example_translations.jsonl` | the clean translation, one JSON object per paragraph |
-| `example_translations_faulty.jsonl` | the same text with seven seeded faults |
+| `example_translations.json` | the clean translation, one object per paragraph (JSON array) |
+| `example_translations_faulty.json` | the same text with seven seeded faults |
 | `example_result.json` | abridged `result.json` from Run A |
 | `example_bilingual.md` | `bilingual.md` from Run A |
 | `example_manual_review.md` | `manual_review.md` from Run A |
