@@ -1,0 +1,91 @@
+{
+  "passed": false,
+  "blockers": 5,
+  "majors": 2,
+  "issue_count": 10,
+  "gates": {
+    "brace_unbalanced": {
+      "blocker": 1
+    },
+    "environment_unbalanced": {
+      "blocker": 2
+    },
+    "tabular_column_mismatch": {
+      "major": 1
+    },
+    "duplicate_label": {
+      "major": 1
+    },
+    "undefined_reference": {
+      "blocker": 1
+    },
+    "unused_label": {
+      "minor": 3
+    },
+    "undefined_citation": {
+      "blocker": 1
+    }
+  },
+  "issues": [
+    {
+      "gate": "brace_unbalanced",
+      "severity": "blocker",
+      "where": "eof",
+      "detail": "1 unclosed brace(s)"
+    },
+    {
+      "gate": "environment_unbalanced",
+      "severity": "blocker",
+      "where": "line 56",
+      "detail": "\\end{document} closes \\begin{table} opened on line 39"
+    },
+    {
+      "gate": "environment_unbalanced",
+      "severity": "blocker",
+      "where": "line 10",
+      "detail": "\\begin{document} is never closed"
+    },
+    {
+      "gate": "tabular_column_mismatch",
+      "severity": "major",
+      "where": "line ~42",
+      "detail": "row has 4 cells but the column spec declares 3"
+    },
+    {
+      "gate": "duplicate_label",
+      "severity": "major",
+      "where": "eq:router",
+      "detail": "label declared on lines [27, 30]"
+    },
+    {
+      "gate": "undefined_reference",
+      "severity": "blocker",
+      "where": "line 33",
+      "detail": "\\ref{eq:ghost} has no \\label"
+    },
+    {
+      "gate": "unused_label",
+      "severity": "minor",
+      "where": "sec:intro",
+      "detail": "label is never referenced"
+    },
+    {
+      "gate": "unused_label",
+      "severity": "minor",
+      "where": "eq:router",
+      "detail": "label is never referenced"
+    },
+    {
+      "gate": "unused_label",
+      "severity": "minor",
+      "where": "sec:results",
+      "detail": "label is never referenced"
+    },
+    {
+      "gate": "undefined_citation",
+      "severity": "blocker",
+      "where": "line 22",
+      "detail": "\\cite{ghost2021} is not in the bibliography"
+    }
+  ]
+}

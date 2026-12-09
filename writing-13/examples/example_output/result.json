@@ -1,0 +1,73 @@
+{
+  "schema": "latex-build/v1",
+  "case_id": null,
+  "status": "success",
+  "status_reason": "static gates passed; no TeX engine was available, so compilation was not performed and is not claimed",
+  "generated_at": "2026-12-09T11:23:45+00:00",
+  "build": {
+    "source": "main.tex",
+    "engine": null,
+    "attempted": false,
+    "rounds": 0,
+    "reason": "no TeX engine on PATH (checked latexmk, pdflatex, xelatex, lualatex)"
+  },
+  "latex_source": "\\documentclass[11pt]{article}\n\\usepackage{booktabs}\n\\usepackage{amsmath}\n\\usepackage{hyperref}\n\n\\title{Sparse Attention for Long Documents}\n\\author{A. Author}\n\\date{2026}\n\n\\begin{document}\n\\maketitle\n\n\\begin{abstract}\nDense attention costs quadratically in sequence length. We describe sparse attention,\nwhich selects a fixed set of positions by content, and report its accuracy and memory\nuse on three long-document benchmarks.\n\\end{abstract}\n\n\\section{Introduction}\n\\label{sec:intro}\nDense attention compares every pair of tokens, so the cost grows quadratically with\nlength \\cite{vaswani2017}. Prior work reduced this cost by truncating the context\n\\cite{beltagy2020} or by hashing tokens into buckets \\cite{zaheer2020}, but both\napproaches lose the ability to relate distant spans.\n\n\\section{Method}\n\\label{sec:method}\nEach query is scored against a learned router, and the top 64 positions are kept:\n\\begin{equation}\n  \\label{eq:router}\n  s(q, k) = \\frac{q \\cdot k}{\\sqrt{d}}\n\\end{equation}\nThe router described in Equation~\\ref{eq:router} is trained jointly with the model.\n\n\\section{Results}\n\\label{sec:results}\nTable~\\ref{tab:main} reports accuracy and memory.\n\n\\begin{table}[t]\n\\centering\n\\begin{tabular}{lrr}\n\\toprule\nModel & ROUGE-L & Memory (GB) \\\\\n\\midrule\nDense & 41.0 & 16 \\\\\nSparse & 41.2 & 5 \\\\\n\\bottomrule\n\\end{tabular}\n\\caption{Quality and memory on GovReport at 32k tokens.}\n\\label{tab:main}\n\\end{table}\n\n\\bibliographystyle{plain}\n\\bibliography{refs}\n\n\\end{document}\n",
+  "reproducibility": {
+    "engine": "unavailable on this runtime",
+    "engine_checked": "latexmk, pdflatex, xelatex, lualatex",
+    "compile_rounds": 0,
+    "commands": "not run",
+    "bibliography": "refs.bib",
+    "notes": "two passes are required for cross-references to settle"
+  },
+  "uncertainty": [],
+  "verification": {
+    "passed": true,
+    "issue_count": 3,
+    "gates": {
+      "unused_label": {
+        "minor": 3
+      }
+    },
+    "compiled": false,
+    "engine": null
+  },
+  "verification_issues": [
+    {
+      "gate": "unused_label",
+      "severity": "minor",
+      "where": "sec:intro",
+      "detail": "label is never referenced"
+    },
+    {
+      "gate": "unused_label",
+      "severity": "minor",
+      "where": "sec:method",
+      "detail": "label is never referenced"
+    },
+    {
+      "gate": "unused_label",
+      "severity": "minor",
+      "where": "sec:results",
+      "detail": "label is never referenced"
+    }
+  ],
+  "change_log": [
+    {
+      "step": "lint",
+      "issues": 3
+    },
+    {
+      "step": "compile",
+      "attempted": false,
+      "rounds": 0
+    }
+  ],
+  "deliverables": {
+    "main_tex": "main.tex",
+    "build_report": "build_report.json",
+    "report_markdown": "report.md"
+  },
+  "output_contract": {},
+  "output_contract_status": {}
+}

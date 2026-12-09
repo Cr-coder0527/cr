@@ -1,0 +1,7 @@
+{
+  "attempted": false,
+  "engine": null,
+  "reason": "no TeX engine on PATH (checked latexmk, pdflatex, xelatex, lualatex)",
+  "rounds": 0,
+  "issues": []
+}
