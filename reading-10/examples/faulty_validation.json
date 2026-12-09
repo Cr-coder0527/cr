@@ -1,0 +1,43 @@
+{
+  "passed": false,
+  "blockers": 2,
+  "majors": 1,
+  "issue_count": 3,
+  "severity": {
+    "blocker": 2,
+    "major": 1
+  },
+  "gates": {
+    "number_not_in_anchor": {
+      "blocker": 1
+    },
+    "section_not_a_heading": {
+      "major": 1
+    },
+    "section_unanchored": {
+      "blocker": 1
+    }
+  },
+  "issues": [
+    {
+      "gate": "number_not_in_anchor",
+      "severity": "blocker",
+      "where": "paper_card",
+      "detail": "`findings` contains number(s) absent from every cited paragraph: 12%, 50%"
+    },
+    {
+      "gate": "section_not_a_heading",
+      "severity": "major",
+      "where": "p0003",
+      "detail": "p0003 is a `body` block, not a section heading"
+    },
+    {
+      "gate": "section_unanchored",
+      "severity": "blocker",
+      "where": "p0003",
+      "detail": "section note cites no paragraph, so nothing in it can be checked"
+    }
+  ],
+  "section_count": 5,
+  "noted_sections": 4
+}

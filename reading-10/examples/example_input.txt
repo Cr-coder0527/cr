@@ -1,0 +1,21 @@
+Sparse Attention for Long Documents
+
+Abstract
+
+Long documents exceed the quadratic attention budget of a standard transformer. We introduce sparse attention, which attends to a fixed set of positions chosen by content rather than by distance. On three long-document benchmarks sparse attention matches dense attention quality while using 31% of the memory.
+
+1. Introduction
+
+Dense attention compares every pair of tokens, so the cost grows quadratically with length. Previous work reduced this cost by truncating the context or by hashing tokens into buckets, but both approaches lose the ability to relate distant spans that share no surface form.
+
+2. Method
+
+We score each query against a learned routing network and keep the top 64 positions. The router is trained jointly with the main model on the same objective, so no separate distillation step is required.
+
+3. Results
+
+On the GovReport benchmark sparse attention reaches 41.2 ROUGE-L against 41.0 for dense attention while running in 38% of the wall-clock time. Memory use drops from 16 GB to 5 GB at 32k tokens.
+
+4. Limitations
+
+Sparse attention degrades when the relevant evidence is spread uniformly across a very long document, because the router cannot see evidence it never selects.

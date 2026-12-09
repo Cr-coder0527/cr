@@ -1,0 +1,218 @@
+{
+  "schema": "structured-reading-notes/v1",
+  "case_id": null,
+  "status": "success",
+  "status_reason": "all deterministic gates passed",
+  "generated_at": "2026-12-09T11:18:55+00:00",
+  "paper_card": {
+    "research_question": "Can attention cost sub-quadratic cost be reduced without losing long-document quality?",
+    "data": "Three long-document benchmarks, including GovReport.",
+    "method": "A learned router selects the top 64 positions per query; trained jointly with the main model.",
+    "findings": "Matches dense attention quality at 31% of the memory and 38% of the wall-clock time.",
+    "limitations": "Degrades when evidence is spread uniformly across a very long document."
+  },
+  "card_anchors": {
+    "research_question": [
+      "p0003"
+    ],
+    "data": [
+      "p0009"
+    ],
+    "method": [
+      "p0007"
+    ],
+    "findings": [
+      "p0003",
+      "p0009"
+    ],
+    "limitations": [
+      "p0011"
+    ]
+  },
+  "sections": [
+    {
+      "heading_pid": "p0004",
+      "title": "Introduction",
+      "purpose": "Establish that dense attention scales quadratically and that truncation or hashing loses distant relations.",
+      "method": "",
+      "result": "Dense attention is quadratic in length.",
+      "conclusion": "Prior reductions sacrifice distant-span relations.",
+      "anchor_pids": [
+        "p0005"
+      ],
+      "page": 1,
+      "anchor_details": [
+        {
+          "pid": "p0005",
+          "page": 1,
+          "role": "body"
+        }
+      ]
+    },
+    {
+      "heading_pid": "p0006",
+      "title": "Method",
+      "purpose": "Describe the routing mechanism.",
+      "method": "Each query is scored against a learned router and the top 64 positions are kept; the router trains jointly.",
+      "result": "",
+      "conclusion": "No separate distillation step is needed.",
+      "anchor_pids": [
+        "p0007"
+      ],
+      "page": 1,
+      "anchor_details": [
+        {
+          "pid": "p0007",
+          "page": 1,
+          "role": "body"
+        }
+      ]
+    },
+    {
+      "heading_pid": "p0008",
+      "title": "Results",
+      "purpose": "Report quality, speed and memory.",
+      "method": "",
+      "result": "41.2 ROUGE-L vs 41.0, at 38% wall-clock; memory 16 GB to 5 GB at 32k tokens.",
+      "conclusion": "Quality is preserved while cost falls.",
+      "anchor_pids": [
+        "p0009"
+      ],
+      "page": 1,
+      "anchor_details": [
+        {
+          "pid": "p0009",
+          "page": 1,
+          "role": "body"
+        }
+      ]
+    },
+    {
+      "heading_pid": "p0010",
+      "title": "Limitations",
+      "purpose": "State when the method fails.",
+      "method": "",
+      "result": "",
+      "conclusion": "Fails when relevant evidence is spread uniformly across the document.",
+      "anchor_pids": [
+        "p0011"
+      ],
+      "page": 1,
+      "anchor_details": [
+        {
+          "pid": "p0011",
+          "page": 1,
+          "role": "body"
+        }
+      ]
+    }
+  ],
+  "document_sections": [
+    {
+      "heading_pid": "p0002",
+      "title": "Abstract",
+      "page": 1,
+      "body_paragraphs": 1
+    },
+    {
+      "heading_pid": "p0004",
+      "title": "Introduction",
+      "page": 1,
+      "body_paragraphs": 1
+    },
+    {
+      "heading_pid": "p0006",
+      "title": "Method",
+      "page": 1,
+      "body_paragraphs": 1
+    },
+    {
+      "heading_pid": "p0008",
+      "title": "Results",
+      "page": 1,
+      "body_paragraphs": 1
+    },
+    {
+      "heading_pid": "p0010",
+      "title": "Limitations",
+      "page": 1,
+      "body_paragraphs": 1
+    }
+  ],
+  "evidence": {
+    "p0001": {
+      "page": 1,
+      "role": "body"
+    },
+    "p0002": {
+      "page": 1,
+      "role": "section_heading"
+    },
+    "p0003": {
+      "page": 1,
+      "role": "body"
+    },
+    "p0004": {
+      "page": 1,
+      "role": "section_heading"
+    },
+    "p0005": {
+      "page": 1,
+      "role": "body"
+    },
+    "p0006": {
+      "page": 1,
+      "role": "section_heading"
+    },
+    "p0007": {
+      "page": 1,
+      "role": "body"
+    },
+    "p0008": {
+      "page": 1,
+      "role": "section_heading"
+    },
+    "p0009": {
+      "page": 1,
+      "role": "body"
+    },
+    "p0010": {
+      "page": 1,
+      "role": "section_heading"
+    },
+    "p0011": {
+      "page": 1,
+      "role": "body"
+    }
+  },
+  "uncertainty": [],
+  "verification": {
+    "passed": true,
+    "issue_count": 0,
+    "severity": {},
+    "gates": {},
+    "noted_sections": 4,
+    "document_sections": 5
+  },
+  "verification_issues": [],
+  "change_log": [
+    {
+      "step": "parse",
+      "paragraphs": 11
+    },
+    {
+      "step": "note",
+      "sections": 4
+    },
+    {
+      "step": "validate",
+      "issues": 0
+    }
+  ],
+  "deliverables": {
+    "notes_json": "notes.json",
+    "report_markdown": "report.md"
+  },
+  "output_contract": {},
+  "output_contract_status": {}
+}
