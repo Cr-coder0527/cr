@@ -1,0 +1,23 @@
+{
+  "facts": [
+    {"id": "f1", "statement": "Dense attention cost grows quadratically with sequence length.", "numbers": []},
+    {"id": "f2", "statement": "Sparse attention matches dense quality while using 31% of the memory.", "numbers": ["31%"]},
+    {"id": "f3", "statement": "On GovReport sparse attention reaches 41.2 ROUGE-L against 41.0 for dense attention at 38% of the wall-clock time.", "numbers": ["41.2", "41.0", "38%"]},
+    {"id": "f4", "statement": "The router keeps the top 64 positions per query and trains jointly with the model.", "numbers": ["64"]},
+    {"id": "f5", "statement": "Sparse attention degrades when evidence is spread uniformly across a very long document.", "numbers": []}
+  ],
+  "evidence": [
+    {"id": "sec:method", "kind": "section", "label": "Method"},
+    {"id": "sec:results", "kind": "section", "label": "Results"},
+    {"id": "tab:main", "kind": "table", "label": "Table 1"},
+    {"id": "eq:router", "kind": "equation", "label": "Equation 1"}
+  ],
+  "library": {
+    "references": [
+      {"key": "vaswani2017", "title": "Attention is all you need", "year": 2017},
+      {"key": "beltagy2020", "title": "Longformer", "year": 2020},
+      {"key": "zaheer2020", "title": "Big Bird", "year": 2020},
+      {"key": "tay2021", "title": "Efficient transformers: a survey", "year": 2021}
+    ]
+  }
+}

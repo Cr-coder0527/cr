@@ -1,0 +1,76 @@
+{
+  "sections": [
+    {
+      "name": "introduction",
+      "paragraphs": [
+        {
+          "id": "i1",
+          "text": "Dense attention compares every pair of tokens, so its cost grows quadratically with sequence length [1].",
+          "citations": [
+            "vaswani2017"
+          ],
+          "fact_ids": [
+            "f1"
+          ]
+        },
+        {
+          "id": "i2",
+          "text": "Truncating the context and hashing tokens into buckets both reduce that cost, but neither can relate distant spans that share no surface form [2].",
+          "citations": [
+            "beltagy2020"
+          ],
+          "fact_ids": []
+        },
+        {
+          "id": "i3",
+          "text": "We introduce sparse attention, which selects a fixed set of positions by content rather than by distance.",
+          "citations": [
+            "ghost2023"
+          ],
+          "fact_ids": [
+            "f4"
+          ],
+          "judgement": true
+        },
+        {
+          "id": "i4",
+          "text": "Sparse attention uses only 5% of the memory of dense attention.",
+          "citations": [
+            "zaheer2020"
+          ],
+          "fact_ids": [
+            "f99"
+          ]
+        },
+        {
+          "id": "i5",
+          "text": "In recent years, efficient attention has attracted widespread attention.",
+          "citations": [],
+          "fact_ids": []
+        }
+      ]
+    }
+  ],
+  "contributions": [
+    {
+      "id": "c1",
+      "text": "A content-based sparse attention mechanism with a jointly trained router.",
+      "evidence_ids": [
+        "sec:method",
+        "eq:router"
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "Quality parity with dense attention at 31% of the memory on three long-document benchmarks.",
+      "evidence_ids": [
+        "fig:missing"
+      ]
+    },
+    {
+      "id": "c3",
+      "text": "We also improve training stability.",
+      "evidence_ids": []
+    }
+  ]
+}

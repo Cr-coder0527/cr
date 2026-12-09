@@ -1,0 +1,89 @@
+{
+  "sections": [
+    {
+      "name": "introduction",
+      "paragraphs": [
+        {
+          "id": "i1",
+          "text": "Dense attention compares every pair of tokens, so its cost grows quadratically with sequence length [1].",
+          "citations": [
+            "vaswani2017"
+          ],
+          "fact_ids": [
+            "f1"
+          ]
+        },
+        {
+          "id": "i2",
+          "text": "Truncating the context and hashing tokens into buckets both reduce that cost, but neither can relate distant spans that share no surface form [2].",
+          "citations": [
+            "beltagy2020"
+          ],
+          "fact_ids": []
+        },
+        {
+          "id": "i3",
+          "text": "We introduce sparse attention, which selects a fixed set of positions by content rather than by distance.",
+          "citations": [],
+          "fact_ids": [
+            "f4"
+          ],
+          "judgement": true
+        },
+        {
+          "id": "i4",
+          "text": "Sparse attention matches dense quality while using 31% of the memory, and reaches 41.2 ROUGE-L against 41.0 on GovReport at 38% of the wall-clock time [3].",
+          "citations": [
+            "zaheer2020"
+          ],
+          "fact_ids": [
+            "f2",
+            "f3"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "related_work",
+      "paragraphs": [
+        {
+          "id": "r1",
+          "text": "Efficient-attention work splits into context truncation [2] and content-based bucketing [3]. Surveys of this space group methods by the sparsity pattern they impose [4].",
+          "citations": [
+            "beltagy2020",
+            "zaheer2020",
+            "tay2021"
+          ],
+          "fact_ids": []
+        },
+        {
+          "id": "r2",
+          "text": "None of these approaches keeps a router that is trained jointly with the model, which is the gap this paper targets.",
+          "citations": [
+            "beltagy2020",
+            "zaheer2020"
+          ],
+          "fact_ids": []
+        }
+      ]
+    }
+  ],
+  "contributions": [
+    {
+      "id": "c1",
+      "text": "A content-based sparse attention mechanism with a jointly trained router.",
+      "evidence_ids": [
+        "sec:method",
+        "eq:router"
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "Quality parity with dense attention at 31% of the memory on three long-document benchmarks.",
+      "evidence_ids": [
+        "sec:results",
+        "tab:main"
+      ]
+    }
+  ]
+}

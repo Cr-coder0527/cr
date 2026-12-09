@@ -1,0 +1,91 @@
+{
+  "passed": false,
+  "blockers": 5,
+  "majors": 2,
+  "issue_count": 9,
+  "gates": {
+    "section_missing": {
+      "major": 1
+    },
+    "citation_undefined": {
+      "blocker": 1
+    },
+    "fact_ref_undefined": {
+      "blocker": 1
+    },
+    "number_not_in_facts": {
+      "blocker": 1
+    },
+    "untagged_claim": {
+      "major": 1
+    },
+    "boilerplate_opener": {
+      "minor": 1
+    },
+    "evidence_id_unknown": {
+      "blocker": 1
+    },
+    "contribution_without_evidence": {
+      "blocker": 1
+    },
+    "orphan_citation": {
+      "minor": 1
+    }
+  },
+  "issues": [
+    {
+      "gate": "section_missing",
+      "severity": "major",
+      "where": "related_work",
+      "detail": "`related_work` section is absent"
+    },
+    {
+      "gate": "citation_undefined",
+      "severity": "blocker",
+      "where": "i3",
+      "detail": "citation `ghost2023` is not in the supplied library"
+    },
+    {
+      "gate": "fact_ref_undefined",
+      "severity": "blocker",
+      "where": "i4",
+      "detail": "fact id `f99` does not exist"
+    },
+    {
+      "gate": "number_not_in_facts",
+      "severity": "blocker",
+      "where": "i4",
+      "detail": "number '5' appears in no supplied fact"
+    },
+    {
+      "gate": "untagged_claim",
+      "severity": "major",
+      "where": "i5",
+      "detail": "paragraph carries no citation and is not marked `judgement: true`"
+    },
+    {
+      "gate": "boilerplate_opener",
+      "severity": "minor",
+      "where": "i5",
+      "detail": "empty scaffolding: 近年来……广泛关注"
+    },
+    {
+      "gate": "evidence_id_unknown",
+      "severity": "blocker",
+      "where": "c2",
+      "detail": "evidence id `fig:missing` is not in the supplied inventory"
+    },
+    {
+      "gate": "contribution_without_evidence",
+      "severity": "blocker",
+      "where": "c3",
+      "detail": "contribution claims no evidence id; it cannot be checked against the paper"
+    },
+    {
+      "gate": "orphan_citation",
+      "severity": "minor",
+      "where": "tay2021",
+      "detail": "library entry is never cited"
+    }
+  ]
+}
