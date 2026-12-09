@@ -598,6 +598,16 @@ def run(pages_path=None):
     for row in rows_out:
         counts[row["role"]] = counts.get(row["role"], 0) + 1
 
+    # A backend without font sizes (the dependency-free one) cannot detect a
+    # title by type size. Fall back to position: the first block on page 1.
+    if not counts.get("title"):
+        for row in rows_out:
+            if row["page"] == 1 and row["role"] == "body" and row["char_count"] < 300:
+                row["role"] = "title"
+                counts["title"] = 1
+                counts["body"] = max(0, counts.get("body", 1) - 1)
+                break
+
     report = {
         "status": "ok",
         "paragraph_count": len(rows_out),

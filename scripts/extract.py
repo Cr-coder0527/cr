@@ -468,6 +468,32 @@ def extract_pdftotext(path):
 
 
 # --------------------------------------------------------------------------
+
+
+# --------------------------------------------------------------------------
+# Backend: pure standard library (last resort, always available)
+# --------------------------------------------------------------------------
+
+
+def extract_purepdf(path):
+    """Extract with the bundled stdlib-only PDF reader.
+
+    This backend exists so the skill still produces a text layer in a sandbox with
+    no PDF libraries and no poppler. It is honest about quality: a low printable
+    ratio raises instead of returning mojibake.
+    """
+    import purepdf
+
+    pages = purepdf.extract_pages(path)
+    text = "".join(line["text"] for page in pages for line in page.get("lines", []))
+    if not text.strip():
+        raise RuntimeError("pure-python extractor returned no text")
+    ratio = purepdf.printable_ratio(text)
+    if ratio < 0.75:
+        raise RuntimeError(f"pure-python output is not text (ratio {ratio:.2f})")
+    return pages
+
+
 # Backend: plain text / markdown input
 # --------------------------------------------------------------------------
 
@@ -504,6 +530,8 @@ BACKENDS = [
     ("fitz", extract_fitz),
     ("pypdf", extract_pypdf),
     ("pdftotext", extract_pdftotext),
+    # Always available: no third-party package, no external binary.
+    ("purepdf", extract_purepdf),
 ]
 
 

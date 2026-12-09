@@ -468,6 +468,32 @@ def extract_pdftotext(path):
 
 
 # --------------------------------------------------------------------------
+# --------------------------------------------------------------------------
+# Backend: pure standard library (last resort, always available)
+# --------------------------------------------------------------------------
+
+
+def extract_purepdf(path):
+    """Extract with the bundled stdlib-only PDF reader.
+
+    This backend exists so that the skill still produces a text layer in a
+    sandbox with no PDF libraries and no poppler. It is honest about quality: a
+    low printable-character ratio raises instead of returning mojibake.
+    """
+    import purepdf
+
+    pages = purepdf.extract_pages(path)
+    text = "".join(
+        line["text"] for page in pages for line in page.get("lines", [])
+    )
+    if not text.strip():
+        raise RuntimeError("pure-python extractor returned no text")
+    ratio = purepdf.printable_ratio(text)
+    if ratio < 0.75:
+        raise RuntimeError(f"pure-python output is not text (printable ratio {ratio:.2f})")
+    return pages
+
+
 # Backend: plain text / markdown input
 # --------------------------------------------------------------------------
 
@@ -504,6 +530,8 @@ BACKENDS = [
     ("fitz", extract_fitz),
     ("pypdf", extract_pypdf),
     ("pdftotext", extract_pdftotext),
+    # Always available: no third-party package, no external binary.
+    ("purepdf", extract_purepdf),
 ]
 
 
@@ -524,7 +552,13 @@ def run(source_path, prefer=None):
         return _fail(source_path, attempts, f"input file does not exist: {source_path}")
 
     ordered = BACKENDS
-    if prefer:
+    forced = os.environ.get("EXTRACT_BACKENDS")
+    if forced:
+        # EXTRACT_BACKENDS=purepdf forces one backend, which is how the
+        # dependency-free path is tested and how a deployment can pin behaviour.
+        wanted = [name.strip() for name in forced.split(",") if name.strip()]
+        ordered = [pair for pair in BACKENDS if pair[0] in wanted] or BACKENDS
+    elif prefer:
         ordered = [pair for pair in BACKENDS if pair[0] == prefer] + [
             pair for pair in BACKENDS if pair[0] != prefer
         ]
@@ -581,6 +615,11 @@ def _finish(pages, backend, attempts, source_path):
         report["warnings"].append(
             "text layer is thin or absent: treat as a scan; OCR or an honest "
             "partial status is required before translating"
+        )
+    if any(page.get("geometry_estimated") for page in pages):
+        report["warnings"].append(
+            "line geometry was estimated by the stdlib reader; two-column order "
+            "repair is approximate on this input"
         )
     if backend in {"pypdf", "pdftotext"}:
         report["warnings"].append(
