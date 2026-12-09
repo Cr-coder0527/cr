@@ -643,12 +643,19 @@ def _page_objects(doc):
 
 def _page_fonts(doc, page_num):
     body = doc.objects.get(page_num, b"").decode("latin-1", "replace")
-    node = _parse_dict(body)
+    return _fonts_from_resources(doc, _resources(doc, _parse_dict(body)))
+
+
+def _resources(doc, node):
     resources = node.get("Resources")
-    if isinstance(resources, tuple) and resources[0] == "dict":
-        res = _parse_dict(resources[1])
-    else:
-        res = doc.as_dict(resources) if isinstance(resources, Ref) else {}
+    if isinstance(resources, tuple) and resources and resources[0] == "dict":
+        return _parse_dict(resources[1])
+    if isinstance(resources, Ref):
+        return doc.as_dict(resources)
+    return {}
+
+
+def _fonts_from_resources(doc, res):
     font_dict = doc.as_dict(res.get("Font")) if res.get("Font") else {}
     fonts = {}
     for name, ref in font_dict.items():
@@ -662,12 +669,27 @@ def _page_fonts(doc, page_num):
             raw = doc.stream_bytes(tounicode)
             if raw:
                 cmap = parse_tounicode(raw.decode("latin-1", "replace"))
-        two_byte = "Identity" in font_body or "Identity-H" in font_body
+        two_byte = "Identity" in font_body
         encoding = font.get("Encoding")
         if isinstance(encoding, str) and "Identity" in encoding:
             two_byte = True
         fonts[name] = FontDecoder(cmap, two_byte)
     return fonts
+
+
+def _form_xobjects(doc, page_num):
+    """Form XObjects referenced by a page, in declaration order."""
+    body = doc.objects.get(page_num, b"").decode("latin-1", "replace")
+    res = _resources(doc, _parse_dict(body))
+    xobjects = doc.as_dict(res.get("XObject")) if res.get("XObject") else {}
+    forms = []
+    for name, ref in xobjects.items():
+        if not isinstance(ref, Ref):
+            continue
+        header = doc.streams.get(ref.num, (b"", b""))[0]
+        if b"/Form" in header:
+            forms.append(ref)
+    return forms
 
 
 def _page_content(doc, page_num):
@@ -687,6 +709,9 @@ def _page_content(doc, page_num):
     return b"\n".join(chunks)
 
 
+MIN_CHARS_PER_PAGE = 40
+
+
 def extract_pages(path, max_pages=200):
     """Return a list of {page, lines, chars} for a PDF path."""
     with open(path, "rb") as handle:
@@ -702,6 +727,18 @@ def extract_pages(path, max_pages=200):
         fonts = _page_fonts(doc, page_num)
         content = _page_content(doc, page_num)
         lines = extract_page_lines(content, fonts) if content else []
+        # Some generators draw the whole page inside a Form XObject; the page's
+        # own content stream is then a one-line "q /Fm0 Do Q".
+        if len(lines) < 2:
+            for form_ref in _form_xobjects(doc, page_num):
+                sub = doc.stream_bytes(form_ref)
+                if not sub:
+                    continue
+                header = doc.streams.get(form_ref.num, (b"", b""))[0]
+                sub_fonts = _fonts_from_resources(
+                    doc, _resources(doc, _parse_dict(header.decode("latin-1", "replace")))
+                ) or fonts
+                lines.extend(extract_page_lines(sub, sub_fonts))
         # Geometry here is estimated: the x origin comes from the text matrix,
         # but a line's right edge needs glyph widths we do not parse. A uniform
         # advance keeps column heuristics usable while never being mistaken for
@@ -722,6 +759,13 @@ def extract_pages(path, max_pages=200):
                 "lines": lines,
                 "chars": sum(len(line["text"]) for line in lines),
             }
+        )
+
+    total = sum(page["chars"] for page in out)
+    if len(out) >= 3 and total < len(out) * MIN_CHARS_PER_PAGE:
+        raise RuntimeError(
+            f"only {total} characters from {len(out)} pages; this reader does not "
+            "support this document's text encoding"
         )
     return out
 

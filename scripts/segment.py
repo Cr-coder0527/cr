@@ -85,6 +85,24 @@ HEADING_WORDS = (
 )
 
 SECTION_NUM_RE = re.compile(r"^\s*(\d+(?:\.\d+){0,3})\.?\s+\S")
+
+# An equation number on its own line: (1), (12a).
+EQ_NUMBER_RE = re.compile(r"^\(\s*\d{1,3}[a-z]?\s*\)$")
+# Signals that a short line is mathematics rather than prose.
+MATHY_RE = re.compile(r"[=∑∏∫√±≤≥≠∂∇∞]|\^|_\{")
+MATH_OPERATOR_RE = re.compile(r"[=+\-−×·/|<>→←]")
+# A bare number, percentage or compact measurement: a table cell, not prose.
+NUMERIC_CELL_RE = re.compile(r"^[+\-−]?[\d.,%]+$")
+# A glyph that the extractor could not map to a character (PDF CID artefact).
+CID_RE = re.compile(r"\(cid:\d+\)")
+# Page-1 author block hints.
+BYLINE_HINT_RE = re.compile(
+    r"@|University|Universit|Institute|Department|Laborator|College|School of|"
+    r"Research|Inc\.|Ltd|Corporation|Google|Microsoft|OpenAI|Meta |DeepMind|"
+    r"Academy|Hospital|Center for",
+    re.IGNORECASE,
+)
+NAME_TOKEN_RE = re.compile(r"^[A-Z][A-Za-z\-'\.]*$")
 CAPTION_RE = re.compile(
     r"^\s*(?:fig(?:ure)?s?\.?|tab(?:le)?s?\.?|scheme|algorithm|chart|plate)"
     r"\s*[0-9]+[A-Za-z]?\s*[.:|\-–—]?\s*\S",
@@ -341,6 +359,63 @@ def _ends_sentence(text):
     return bool(re.search(r"[.!?。！？:：；;]\s*$", text))
 
 
+def _is_equation(text):
+    """True for a line of mathematics or a bare equation number."""
+    stripped = text.strip()
+    if not stripped:
+        return False
+    if EQ_NUMBER_RE.match(stripped):
+        return True
+    words = stripped.split()
+    if len(words) > 14:
+        return False
+    if CID_RE.search(stripped):
+        return True
+    letters = sum(1 for ch in stripped if ch.isalpha())
+    symbols = sum(1 for ch in stripped if not ch.isalpha() and not ch.isspace())
+    # No letters at all and at least two symbols: an operator fragment such as
+    # "· −" or "| | | |" that a typesetter emitted as its own run.
+    if letters == 0 and len(stripped) >= 2 and symbols >= 1:
+        return True
+    if (
+        len(stripped) >= 4
+        and symbols / max(1, len(stripped)) > 0.22
+        and MATH_OPERATOR_RE.search(stripped)
+    ):
+        return True
+    if MATHY_RE.search(stripped) and len(words) <= 10 and not stripped.endswith("."):
+        return True
+    return False
+
+
+def _is_table_cell(text):
+    """True for a compact numeric or measured value, which belongs to a table."""
+    stripped = text.strip()
+    if not stripped or len(stripped) > 18:
+        return False
+    if NUMERIC_CELL_RE.match(stripped.replace(" ", "")):
+        return True
+    return len(stripped.split()) == 1 and bool(re.search(r"\d", stripped)) and len(stripped) <= 12
+
+
+def _is_byline(text):
+    """True for an author / affiliation / contact line on the first page."""
+    stripped = text.strip()
+    if not stripped or len(stripped) > 160:
+        return False
+    if BYLINE_HINT_RE.search(stripped):
+        return True
+    words = stripped.split()
+    if not (1 <= len(words) <= 8):
+        return False
+    if any(ch.isdigit() for ch in stripped):
+        return False
+    # A name list: every token is capitalised (initials and suffixes allowed).
+    tokens = [w.strip(".,;").strip("\u2217*") for w in words]
+    tokens = [t for t in tokens if t]
+    return bool(tokens) and all(NAME_TOKEN_RE.match(t) for t in tokens)
+
+
 def _is_heading_text(text):
     stripped = text.strip()
     if len(stripped) > 140:
@@ -369,7 +444,7 @@ def block_left_edge(rows):
     return max(buckets.items(), key=lambda item: item[1])[0]
 
 
-def build_paragraphs(lines, block_left=None):
+def build_paragraphs(lines, block_left=None, lenient=False):
     """Merge consecutive lines into paragraph records."""
     paragraphs = []
     current = None
@@ -394,6 +469,9 @@ def build_paragraphs(lines, block_left=None):
         if not starts_new and prev is not None:
             gap = line["top"] - prev["bottom"]
             body_size = current["size"] or 10.0
+            # With estimated geometry the baseline and right edge are guesses, so
+            # the tight rules below would shatter one paragraph into many. Only a
+            # clear vertical break is trusted in that mode.
             if gap > body_size * 0.62:
                 starts_new = True
             if line["x0"] - current["x0"] > body_size * 0.9 and gap > body_size * 0.12:
@@ -416,7 +494,7 @@ def build_paragraphs(lines, block_left=None):
             line_width = line["x1"] - line["x0"]
             shorter = min(cur_width, line_width)
             overlap = min(current["x1"], line["x1"]) - max(current["x0"], line["x0"])
-            if shorter > 1.0 and overlap < shorter * 0.30:
+            if not lenient and shorter > 1.0 and overlap < shorter * 0.30:
                 starts_new = True
 
         if starts_new:
@@ -451,7 +529,8 @@ def _join_lines(previous, nxt):
     return previous + " " + nxt.lstrip()
 
 
-def classify_role(paragraph, page_number, page_height, body_size, in_references=False):
+def classify_role(paragraph, page_number, page_height, body_size,
+                   in_references=False, page1_preamble=False):
     text = paragraph["text"].strip()
     size = paragraph["size"] or body_size
 
@@ -459,6 +538,15 @@ def classify_role(paragraph, page_number, page_height, body_size, in_references=
         return "title"
     if _is_heading_text(text):
         return "section_heading"
+    # Mathematics is a structural element: it must never be treated as prose,
+    # translated, or used as a note anchor.
+    if _is_equation(text):
+        return "equation_number" if EQ_NUMBER_RE.match(text) else "equation"
+    if _is_table_cell(text):
+        return "table_cell"
+    # Author / affiliation / contact block sits before the first heading on page 1.
+    if page1_preamble and _is_byline(text):
+        return "byline"
     if CAPTION_RE.match(text) and len(text) < 600:
         return "caption"
     # Inside the bibliography the font is small and a single entry often runs
@@ -467,13 +555,131 @@ def classify_role(paragraph, page_number, page_height, body_size, in_references=
         return "reference"
     if REF_ENTRY_RE.match(text) and YEAR_RE.search(text) and len(text) < 900:
         return "reference"
-    if size < body_size * 0.82:
+    short_label = len(text.split()) <= 3 and not _ends_sentence(text)
+    threshold = body_size * (0.90 if short_label else 0.82)
+    if size < threshold:
         # Small type is either a footnote at the foot of the page or a label
         # living inside a figure.
-        if paragraph["top"] > page_height * 0.78:
+        if paragraph["top"] > page_height * 0.78 and not short_label:
             return "footnote"
         return "figure_text"
     return "body"
+
+
+
+
+# --------------------------------------------------------------------------
+# Post-passes: stitch maths runs and recover space-joined table rows
+# --------------------------------------------------------------------------
+
+NUMBER_TOKEN_RE = re.compile(r"\d")
+
+
+def _letters_ratio(text):
+    letters = sum(1 for ch in text if ch.isalpha())
+    return letters / max(1, len(text))
+
+
+MATH_WORDS = {"max", "min", "log", "exp", "sup", "inf", "lim", "arg", "det",
+              "argmax", "argmin", "s.t.", "st"}
+
+
+def _math_like(row):
+    """A short, non-sentence fragment that belongs with the surrounding maths."""
+    if row["role"] in ("equation", "equation_number"):
+        return True
+    if row["role"] != "body":
+        return False
+    text = row["text"]
+    if text.strip().lower().rstrip(".") in MATH_WORDS:
+        return True
+    if len(text) > 60 or _ends_sentence(text):
+        return False
+    words = text.split()
+    if len(words) > 6:
+        return False
+    return _letters_ratio(text) < 0.70
+
+
+def merge_math_runs(rows):
+    """Join consecutive maths fragments into one equation block.
+
+    A displayed equation is usually emitted as several text runs (numerator,
+    denominator, subscripts, the tag "(12)"). Left alone they become a swarm of
+    three-character "paragraphs" that no downstream step can use.
+    """
+    out = []
+    index = 0
+    while index < len(rows):
+        row = rows[index]
+        if not _math_like(row):
+            out.append(row)
+            index += 1
+            continue
+        run = [row]
+        j = index + 1
+        while j < len(rows) and _math_like(rows[j]) and rows[j]["page"] == row["page"]:
+            run.append(rows[j])
+            j += 1
+        if len(run) >= 2:
+            merged = dict(run[0])
+            merged["role"] = "equation"
+            merged["text"] = " ".join(r["text"] for r in run)
+            merged["char_count"] = len(merged["text"])
+            merged["line_count"] = sum(r.get("line_count") or 1 for r in run)
+            merged["bottom"] = max(r["bottom"] for r in run)
+            out.append(merged)
+        else:
+            out.append(row)
+        index = j
+    return out
+
+
+def mark_numeric_table_rows(rows, min_rows=3):
+    """Flag space-joined table rows on pages that are clearly tabular.
+
+    Some PDFs emit a whole table row as one text run with single spaces between
+    cells, so the cell geometry is gone. Such rows are number-dense and very
+    short; a page carrying several of them is a table, not prose.
+    """
+    by_page = {}
+    for row in rows:
+        by_page.setdefault(row["page"], []).append(row)
+
+    for page, page_rows in by_page.items():
+        dense = []
+        for row in page_rows:
+            if row["role"] != "body":
+                continue
+            text = row["text"]
+            numbers = len(NUMBER_TOKEN_RE.findall(text))
+            if numbers >= 2 and len(text) <= 70 and len(text.split()) <= 10:
+                dense.append(row)
+        if len(dense) >= min_rows:
+            for row in dense:
+                row["role"] = "table_row"
+            # Column headers and label cells carry no numbers, so the density
+            # test above misses them. On a page already proven tabular, a short
+            # non-sentence run is a cell, not prose.
+            for row in page_rows:
+                if row["role"] != "body":
+                    continue
+                text = row["text"]
+                if len(text) > 60 or _ends_sentence(text):
+                    continue
+                if len(text.split()) > 6 or text.isupper():
+                    continue
+                if _is_heading_text(text):
+                    continue
+                row["role"] = "table_row"
+    return rows
+
+
+def renumber(rows):
+    for position, row in enumerate(rows, start=1):
+        row["pid"] = f"p{position:04d}"
+        row["order"] = position
+    return rows
 
 
 # --------------------------------------------------------------------------
@@ -504,12 +710,16 @@ def run(pages_path=None):
     seen_title = False
 
     in_references = False
+    page1_preamble = True
 
     def emit(paragraph, page_number, height):
-        nonlocal order, seen_title, in_references
+        nonlocal order, seen_title, in_references, page1_preamble
         role = classify_role(
-            paragraph, page_number, height, body_size, in_references
+            paragraph, page_number, height, body_size, in_references,
+            page1_preamble,
         )
+        if page_number == 1 and role == "section_heading":
+            page1_preamble = False
         if role == "section_heading":
             head = paragraph["text"].strip().lower().rstrip(" :")
             if head.startswith("references") or head.startswith("bibliography"):
@@ -539,6 +749,14 @@ def run(pages_path=None):
             }
         )
 
+    # An experiment worth recording: relaxing the paragraph rules when the
+    # geometry is estimated (the stdlib backend) cut tiny fragments from 0.175 to
+    # 0.06 — but it also merged the two columns of every CVF page into 4,000
+    # character blocks, because the estimated right edge makes every cross-column
+    # line look contiguous. A fragment is an annoyance; merged columns are wrong
+    # output, so the strict rules stay on for every backend.
+    lenient = False
+
     for page in kept_pages:
         if detect_two_column(page):
             two_column_pages += 1
@@ -556,7 +774,7 @@ def run(pages_path=None):
         def flush_buffer():
             if not buffer:
                 return
-            for paragraph in build_paragraphs(list(buffer), page_left):
+            for paragraph in build_paragraphs(list(buffer), page_left, lenient):
                 emit(paragraph, page["page"], height)
             buffer.clear()
 
@@ -594,9 +812,24 @@ def run(pages_path=None):
             index += 1
         flush_buffer()
 
+    # Stitch maths fragments, recover space-joined table rows, then re-id.
+    rows_out = merge_math_runs(rows_out)
+    rows_out = mark_numeric_table_rows(rows_out)
+    rows_out = renumber(rows_out)
+
     counts = {}
     for row in rows_out:
         counts[row["role"]] = counts.get(row["role"], 0) + 1
+
+    # A backend without font sizes (the dependency-free one) cannot detect a
+    # title by type size. Fall back to position: the first block on page 1.
+    if not counts.get("title"):
+        for row in rows_out:
+            if row["page"] == 1 and row["role"] == "body" and row["char_count"] < 300:
+                row["role"] = "title"
+                counts["title"] = 1
+                counts["body"] = max(0, counts.get("body", 1) - 1)
+                break
 
     report = {
         "status": "ok",

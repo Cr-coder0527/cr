@@ -69,8 +69,9 @@ unverifiable.
 }
 ```
 
-Roles: `title`, `section_heading`, `body`, `caption`, `table_header`,
-`table_row`, `footnote`, `figure_text`, `reference`. `cells` appears only on
+Roles: `title`, `byline`, `section_heading`, `body`, `caption`,
+`table_header`, `table_row`, `table_cell`, `equation`, `equation_number`,
+`footnote`, `figure_text`, `reference`. `cells` appears only on
 table rows.
 
 `sections` is a tree built from numbered headings; `tables` groups each header

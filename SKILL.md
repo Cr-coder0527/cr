@@ -266,7 +266,9 @@ Every paragraph in `paras.jsonl` carries:
 | `pid` | `p0001`… stable, assigned in reading order. This is the anchor name used everywhere else |
 | `order` | 1-based reading order |
 | `page` | 1-based PDF page index — the anchor a reviewer turns to |
-| `role` | `title`, `section_heading`, `body`, `caption`, `table_header`, `table_row`, `reference`, `footnote`, `figure_text` |
+| `role` | `title`, `byline`, `section_heading`, `body`, `caption`, `table_header`,
+  `table_row`, `table_cell`, `equation`, `equation_number`, `reference`,
+  `footnote`, `figure_text` |
 | `text` | normalised source text (ligatures expanded, hyphenation de-joined) |
 | `cells` | present on table rows: the individual cells, left to right |
 | `top`,`x0`,`font_size` | geometry, so a reviewer can find the block on the page |
