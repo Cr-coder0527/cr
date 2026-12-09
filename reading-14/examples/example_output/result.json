@@ -1,0 +1,134 @@
+{
+  "schema": "nanopublication-set/v1",
+  "case_id": null,
+  "status": "success",
+  "status_reason": "all deterministic gates passed",
+  "generated_at": "2026-12-09T11:17:23+00:00",
+  "assertions": [
+    {
+      "id": "a01",
+      "text": "Residual learning makes substantially deeper networks easier to train.",
+      "predicate": "enables",
+      "subject": "residual learning framework",
+      "object": "training of substantially deeper networks",
+      "pid": "p0001",
+      "quote": "We present a residual learning framework to ease the training of networks that are substantially deeper than those used previously.",
+      "source": {
+        "title": "Deep Residual Learning for Image Recognition",
+        "authors": [
+          "Kaiming He",
+          "Xiangyu Zhang",
+          "Shaoqing Ren",
+          "Jian Sun"
+        ],
+        "year": 2016,
+        "id": "arXiv:1512.03385"
+      },
+      "page": 1,
+      "evidence_location": {
+        "pid": "p0001",
+        "page": 1,
+        "role": "body"
+      }
+    },
+    {
+      "id": "a02",
+      "text": "Residual nets reach a depth of 152 layers, 8x deeper than VGG nets.",
+      "predicate": "measured_on",
+      "subject": "residual nets",
+      "object": "152 layers depth",
+      "pid": "p0002",
+      "quote": "we evaluate residual nets with a depth of up to 152 layers, 8x deeper than VGG nets",
+      "source": {
+        "title": "Deep Residual Learning for Image Recognition",
+        "id": "arXiv:1512.03385"
+      },
+      "page": 1,
+      "evidence_location": {
+        "pid": "p0002",
+        "page": 1,
+        "role": "body"
+      }
+    },
+    {
+      "id": "a03",
+      "text": "An ensemble of residual nets achieves 3.57% error on the ImageNet test set.",
+      "predicate": "measured_on",
+      "subject": "ensemble of residual nets",
+      "object": "3.57% error on ImageNet",
+      "pid": "p0002",
+      "quote": "An ensemble of these residual nets achieves 3.57% error on the ImageNet test set.",
+      "source": {
+        "title": "Deep Residual Learning for Image Recognition",
+        "id": "arXiv:1512.03385"
+      },
+      "page": 1,
+      "evidence_location": {
+        "pid": "p0002",
+        "page": 1,
+        "role": "body"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Deep Residual Learning for Image Recognition",
+      "authors": [
+        "Kaiming He",
+        "Xiangyu Zhang",
+        "Shaoqing Ren",
+        "Jian Sun"
+      ],
+      "year": 2016,
+      "id": "arXiv:1512.03385"
+    }
+  ],
+  "predicate_distribution": {
+    "enables": 1,
+    "measured_on": 2
+  },
+  "vocabulary": {
+    "improves": "reports a measured improvement over a baseline or prior art",
+    "outperforms": "explicitly compares and wins against a named alternative",
+    "reduces": "a quantity decreases as a result of the method",
+    "increases": "a quantity increases as a result of the method",
+    "causes": "explicit causal claim, not a correlation",
+    "enables": "the method makes a capability possible",
+    "uses": "the method or study employs the object as a component",
+    "requires": "a precondition that must hold",
+    "limitation_of": "names a limitation of the object",
+    "consistent_with": "agrees with a previously reported result",
+    "contradicts": "disagrees with a previously reported result",
+    "measured_on": "a metric measured on a dataset or benchmark"
+  },
+  "uncertainty": [],
+  "verification": {
+    "passed": true,
+    "issue_count": 0,
+    "severity": {},
+    "gates": {},
+    "assertion_count": 3
+  },
+  "verification_issues": [],
+  "change_log": [
+    {
+      "step": "ground",
+      "paragraphs": 3,
+      "pages": 1
+    },
+    {
+      "step": "assert",
+      "assertions": 3
+    },
+    {
+      "step": "validate",
+      "issues": 0
+    }
+  ],
+  "deliverables": {
+    "nanopublications_jsonl": "nanopubs.jsonl",
+    "report_markdown": "report.md"
+  },
+  "output_contract": {},
+  "output_contract_status": {}
+}

@@ -1,0 +1,59 @@
+{
+  "assertion_count": 8,
+  "issue_count": 6,
+  "severity": {
+    "blocker": 4,
+    "major": 2
+  },
+  "gates": {
+    "number_not_in_evidence": {
+      "blocker": 3
+    },
+    "weak_support": {
+      "major": 2
+    },
+    "evidence_not_literal": {
+      "blocker": 1
+    }
+  },
+  "blockers": 4,
+  "issues": [
+    {
+      "gate": "number_not_in_evidence",
+      "severity": "blocker",
+      "id": "a04",
+      "detail": "number(s) in the assertion that do not appear in the quote: 2.1%"
+    },
+    {
+      "gate": "weak_support",
+      "severity": "major",
+      "id": "a05",
+      "detail": "only 0% of the claim's content appears in its evidence quote"
+    },
+    {
+      "gate": "number_not_in_evidence",
+      "severity": "blocker",
+      "id": "a06",
+      "detail": "number(s) in the assertion that do not appear in the quote: 1000"
+    },
+    {
+      "gate": "weak_support",
+      "severity": "major",
+      "id": "a07",
+      "detail": "only 6% of the claim's content appears in its evidence quote"
+    },
+    {
+      "gate": "number_not_in_evidence",
+      "severity": "blocker",
+      "id": "a07",
+      "detail": "number(s) in the assertion that do not appear in the quote: 40%"
+    },
+    {
+      "gate": "evidence_not_literal",
+      "severity": "blocker",
+      "id": "a08",
+      "detail": "p0001: quote is not a literal substring of the cited paragraph: 'Residual learning was first introduced by He et al. in 2010 and has since become'"
+    }
+  ],
+  "passed": false
+}
