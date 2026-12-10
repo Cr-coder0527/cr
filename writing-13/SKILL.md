@@ -22,7 +22,12 @@ foundation.
 ## 1. Workflow
 
 ```bash
-# model writes work/main.tex (+ work/refs.bib from the case library)
+# 0. ALWAYS start here: write a complete, compilable main.tex from the case
+#    material. This guarantees a valid deliverable even if the model does nothing.
+python3 scripts/tex.py bootstrap --case /input/case.json --bib work/refs.bib
+
+# 1. improve the prose with the model (optional, but this is where quality comes from)
+# 2. gate it
 python3 scripts/tex.py lint    --tex work/main.tex --bib work/refs.bib
 python3 scripts/tex.py compile --tex work/main.tex --bib work/refs.bib   # optional
 python3 scripts/tex.py emit    --tex work/main.tex --bib work/refs.bib --case /input/case.json
@@ -30,6 +35,14 @@ python3 scripts/tex.py emit    --tex work/main.tex --bib work/refs.bib --case /i
 
 Outputs, `/app/output`: `result.json`, `main.tex`, `build_report.json`,
 `report.md`.
+
+## 1b. Why bootstrap first
+
+A LaTeX task fails hardest when nothing compilable exists: the reviewer opens the
+package and finds no `.tex`. `bootstrap` writes a complete `article` with the case
+title, one section per heading found in the material, and a bibliography hook —
+then lint and compile have something real to check. The model then rewrites prose
+on top; if it produces nothing, the deliverable still stands.
 
 ## 2. Gates
 

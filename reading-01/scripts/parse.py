@@ -375,6 +375,22 @@ def render_report(model, summary, issues):
     return "\n".join(lines) + "\n"
 
 
+def render_markdown(document, pages, sections, tables, figures):
+    """A page-marked plain-text rendering, for humans and for text-only consumers."""
+    out = [
+        f"# {os.path.basename(str(document.get('path') or 'document'))}",
+        "",
+        f"- pages: {document.get('page_count')} · characters: {document.get('char_count')}",
+        f"- backend: {document.get('backend')} · layout: {document.get('layout_hint')}",
+        f"- sections: {len(sections)} · tables: {len(tables)} · captions: {len(figures)}",
+        "",
+    ]
+    for page in pages:
+        out.append(f"\n---\n\n## Page {page['page']}\n")
+        out.append(page["text"])
+    return "\n".join(out) + "\n"
+
+
 # --------------------------------------------------------------------------
 # Main
 # --------------------------------------------------------------------------
@@ -467,6 +483,22 @@ def main(argv=None):
         "body_font_size": segmentation.get("body_font_size"),
     }
 
+    pages_model = []
+    by_page = {}
+    for block in blocks:
+        by_page.setdefault(block["page"], []).append(block)
+    for page_no in sorted(by_page):
+        page_blocks = sorted(by_page[page_no], key=lambda b: b.get("order") or 0)
+        pages_model.append(
+            {
+                "page": page_no,
+                "block_count": len(page_blocks),
+                "chars": sum(b.get("char_count") or 0 for b in page_blocks),
+                "text": "\n".join(b.get("text") or "" for b in page_blocks),
+            }
+        )
+    full_text = "\n\n".join(page["text"] for page in pages_model)
+
     structure = {
         "document": document,
         "blocks": blocks,
@@ -480,6 +512,10 @@ def main(argv=None):
     }
     payload = {
         "structure": structure,
+        # The whole document, and page by page: a consumer that only wants text
+        # should not have to reassemble it from blocks.
+        "text": full_text,
+        "pages": pages_model,
         "evidence": evidence,
         "document": document,
         "blocks": blocks,
@@ -530,6 +566,7 @@ def main(argv=None):
             "paras.jsonl": "".join(
                 json.dumps(p, ensure_ascii=False) + "\n" for p in paras
             ),
+            "document.md": render_markdown(document, pages_model, sections, tables, figures),
         },
     )
 

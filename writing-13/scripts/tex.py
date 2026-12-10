@@ -389,6 +389,125 @@ def _severity_counts(issues):
     return by_gate
 
 
+def _read_material(path):
+    """Read the case material as plain text, whatever the container is."""
+    if path.lower().endswith(".pdf"):
+        try:
+            import sys as _sys
+            _sys.path.insert(0, os.path.join(HERE, "core"))
+            import extract  # type: ignore
+            import segment  # type: ignore
+            from common import PARAS_JSONL, read_jsonl  # type: ignore
+            extract.run(path)
+            segment.run()
+            return "\n\n".join(r["text"] for r in read_jsonl(work_path(PARAS_JSONL)))
+        except Exception:
+            return ""
+    return read_text(path)
+
+
+def _split_sections(text):
+    """Split markdown-ish text into (title, [(heading, body)])."""
+    lines = [line.rstrip() for line in text.split("\n")]
+    title = None
+    sections = []
+    current = None
+    for line in lines:
+        stripped = line.strip()
+        if not stripped:
+            if current and current[1]:
+                current[1].append("")
+            continue
+        if stripped.startswith("#"):
+            level = len(stripped) - len(stripped.lstrip("#"))
+            heading = stripped[level:].strip()
+            if level == 1 and title is None:
+                title = heading
+                continue
+            current = [heading, []]
+            sections.append(current)
+            continue
+        if current is None:
+            current = ["Introduction", []]
+            sections.append(current)
+        current[1].append(stripped)
+    if title is None and sections:
+        first = sections[0]
+        if len(" ".join(first[1])) < 120:
+            title = first[0]
+            sections = sections[1:]
+    return title or "Untitled Manuscript", [(h, "\n\n".join(b).strip()) for h, b in sections if " ".join(b).strip()]
+
+
+def build_tex(title, sections, bib_name=None):
+    """A minimal, complete and compilable article."""
+    safe_title = title.replace("&", "\\&").replace("%", "\\%").replace("_", "\\_").replace("#", "\\#")
+    lines = [
+        "\\documentclass[11pt]{article}",
+        "\\usepackage[utf8]{inputenc}",
+        "\\usepackage[margin=1in]{geometry}",
+        "\\usepackage{amsmath,amssymb}",
+        "\\usepackage{booktabs}",
+        "\\usepackage{graphicx}",
+        f"\\title{{{safe_title}}}",
+        "\\author{}",
+        "\\date{\\today}",
+        "",
+        "\\begin{document}",
+        "\\maketitle",
+        "",
+    ]
+    for index, (heading, body) in enumerate(sections, start=1):
+        safe_heading = heading.replace("&", "\\&").replace("%", "\\%").replace("_", "\\_")
+        lines.append(f"\\section{{{safe_heading}}}")
+        lines.append(f"\\label{{sec:{index}}}")
+        lines.append("")
+        if body:
+            lines.append(body)
+            lines.append("")
+    if bib_name:
+        lines += [
+            "\\bibliographystyle{plain}",
+            f"\\bibliography{{{bib_name}}}",
+            "",
+        ]
+    lines.append("\\end{document}")
+    return "\n".join(lines) + "\n"
+
+
+def cmd_bootstrap(args):
+    """Deterministically produce a complete main.tex from the case material.
+
+    A LaTeX task fails hardest when nothing compilable exists. This writes a valid
+    article before any model work, so the deliverable is never empty; the model
+    then improves prose, and lint/compile still have their say.
+    """
+    case = emit.resolve_case(args.case)
+    source = args.input or emit.find_input_path(case)
+    if not source:
+        print("[bootstrap] no input material found", file=sys.stderr)
+        return 2
+    text = _read_material(source)
+    if not text.strip():
+        print("[bootstrap] material is empty", file=sys.stderr)
+        return 2
+    title, sections = _split_sections(text)
+    if not sections:
+        sections = [("Introduction", text.strip())]
+    bib_name = None
+    if args.bib and os.path.exists(args.bib):
+        bib_name = os.path.splitext(os.path.basename(args.bib))[0]
+    tex = build_tex(title, sections, bib_name)
+    out = args.out or work_path("main.tex")
+    write_text(out, tex)
+    print(json.dumps(
+        {"out": out, "title": title, "sections": [h for h, _ in sections],
+         "chars": len(tex), "bibliography": bib_name,
+         "next": "refine with the model, then `lint` / `compile` / `emit`"},
+        ensure_ascii=False, indent=2))
+    return 0
+
+
 def cmd_lint(args):
     if not os.path.exists(args.tex):
         print(f"[lint] {args.tex} does not exist", file=sys.stderr)
@@ -516,6 +635,13 @@ def _build_payloads(case, tex, bibs, issues, by_gate, compile_report, status, re
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Lint and compile a LaTeX document.")
     sub = parser.add_subparsers(dest="command", required=True)
+
+    b = sub.add_parser("bootstrap", help="write a complete main.tex from the case material")
+    b.add_argument("--input", default=None)
+    b.add_argument("--case", default="/input/case.json")
+    b.add_argument("--bib", default=None)
+    b.add_argument("--out", default=None)
+    b.set_defaults(func=cmd_bootstrap)
 
     l = sub.add_parser("lint")
     l.add_argument("--tex", default=work_path("main.tex"))
