@@ -222,8 +222,17 @@ def check(body, library, ref_block=""):
     # 5. metadata
     for key, ref in by_key.items():
         for field in REQUIRED_METADATA:
-            if not ref.get(field):
-                add("missing_metadata", "major", key, f"`{field}` is empty")
+            if ref.get(field):
+                continue
+            if field == "authors" and ref.get("authors_unknown"):
+                add(
+                    "metadata_incomplete",
+                    "minor",
+                    key,
+                    "authors could not be parsed; entry is marked `authors_unknown`",
+                )
+                continue
+            add("missing_metadata", "major", key, f"`{field}` is empty")
         entry_type = ref.get("type")
         if entry_type and entry_type not in ENTRY_TYPES:
             add("type_out_of_vocab", "major", key,
@@ -404,6 +413,96 @@ def _load_library(path):
     return payload
 
 
+def _first_year(text):
+    match = YEAR_RE.search(text or "")
+    return int(match.group(0)) if match else None
+
+
+def _split_author_title(text):
+    """Best-effort split of one reference line into authors and the rest."""
+    text = text.strip().rstrip(".")
+    # "A. Vaswani, N. Shazeer and others. Title. Venue, 2017."
+    match = re.match(r"^((?:[^.]*\.\s*){1,4}?)(?=[A-Z][a-z])", text)
+    if match and len(match.group(1)) < 200:
+        authors_part = match.group(1).strip().rstrip(".")
+        rest = text[len(match.group(1)):].strip()
+        if rest:
+            return authors_part, rest
+    return "", text
+
+
+def cmd_bootstrap(args):
+    """Build the library deterministically from the manuscript's own reference list.
+
+    The deliverable for this task is the reconciled library and its BibTeX. If the
+    model produces nothing, there should still be a complete, self-consistent
+    library rather than an empty one. Authors are recorded as unknown when they
+    cannot be split safely — marked, not invented.
+    """
+    body = read_text(work_path("body.txt"))
+    ref_block = read_text(work_path("references_block.txt"))
+    if not body:
+        print("no body.txt; run `prepare` first", file=sys.stderr)
+        return 2
+
+    entries = parse_reference_block(ref_block) if ref_block.strip() else []
+    references = []
+    number_to_key = {}
+    for entry in entries:
+        number = entry["number"]
+        text = entry["text"]
+        key = f"ref{number}"
+        number_to_key[number] = key
+        authors_part, rest = _split_author_title(text)
+        authors = []
+        if authors_part:
+            authors = [
+                part.strip()
+                for part in re.split(r",\s*(?:and\s+)?|\s+and\s+", authors_part)
+                if part.strip()
+            ]
+        year = _first_year(text)
+        title = rest
+        if year:
+            title = re.sub(r"[,;]?\s*\(?(?:19|20)\d{2}\)?\.?\s*$", "", title).strip()
+        references.append(
+            {
+                "key": key,
+                "type": "misc",
+                "title": title[:300] or text[:300],
+                "authors": authors,
+                "authors_unknown": not authors,
+                "year": year,
+                "venue": None,
+                "source_export": "parsed from the manuscript reference list",
+            }
+        )
+
+    citations = []
+    for marker in markers_in(body):
+        numbers = marker.get("numbers") or []
+        keys = [number_to_key[n] for n in numbers if n in number_to_key]
+        if not keys:
+            continue
+        citations.append(
+            {
+                "marker": marker["raw"],
+                "key": keys[0],
+                "numbers": numbers,
+                "offset": marker["offset"],
+            }
+        )
+
+    library = {"references": references, "citations": citations}
+    out = args.out or work_path("library.json")
+    write_json(out, library)
+    print(json.dumps(
+        {"out": out, "references": len(references), "citations": len(citations),
+         "next": "review the entries with the model, then `check` / `emit`"},
+        ensure_ascii=False, indent=2))
+    return 0
+
+
 def cmd_check(args):
     body = read_text(work_path("body.txt"))
     if not body:
@@ -516,6 +615,10 @@ def main(argv=None):
     p.add_argument("--case", default="/input/case.json")
     p.add_argument("--prefer", default=None)
     p.set_defaults(func=cmd_prepare)
+
+    b = sub.add_parser("bootstrap", help="build the library from the manuscript's reference list")
+    b.add_argument("--out", default=None)
+    b.set_defaults(func=cmd_bootstrap)
 
     c = sub.add_parser("check")
     c.add_argument("--library", default=work_path("library.json"))

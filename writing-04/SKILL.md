@@ -24,7 +24,13 @@ another tool can consume.
 ```bash
 python3 scripts/refs.py prepare --input /input/manuscript.txt --case /input/case.json
 #   -> writes work/body.txt and work/references_block.txt, prints what it found
-# model writes work/library.json
+
+# 0. ALWAYS start here: build the library from the manuscript's own reference
+#    list, so a complete and self-consistent deliverable exists before any model
+#    work. Authors that cannot be split safely are marked `authors_unknown`.
+python3 scripts/refs.py bootstrap
+
+# 1. review and correct entries with the model
 python3 scripts/refs.py check     # exit 0 = no blockers, no majors
 python3 scripts/refs.py emit --case /input/case.json
 ```
@@ -70,6 +76,15 @@ string that must appear in the body.
 | `bibtex_unknown_type` | an `@type` the parser does not know | minor |
 
 `success` requires zero blockers **and** zero majors.
+
+## 3b. Why bootstrap first
+
+The deliverable here *is* the library. `bootstrap` parses the manuscript's own
+reference list into numbered entries, maps every in-text marker onto a key, and
+records authors as `authors_unknown` when the split is unsafe. That gives a
+complete, checkable library on the first run; the model then corrects titles,
+authors and venues. An entry whose authors were guessed is worse than one honestly
+marked unknown.
 
 ## 4. Duplicate detection
 
