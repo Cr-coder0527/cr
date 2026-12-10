@@ -3,7 +3,7 @@
   "case_id": "example-reading-01",
   "status": "success",
   "status_reason": "all deterministic gates passed",
-  "generated_at": "2026-12-09T13:59:44+00:00",
+  "generated_at": "2026-12-10T08:00:24+00:00",
   "source": {
     "path": "/Users/mayueyao/Desktop/zuoye/bohrium/skills/reading-01/examples/example_input.txt",
     "backend": "text",
@@ -31,88 +31,6 @@
       "running_lines_removed": 0,
       "body_font_size": 10.0
     },
-    "blocks": [
-      {
-        "pid": "p0001",
-        "order": 1,
-        "page": 1,
-        "role": "title",
-        "text": "Sparse Attention for Long Documents",
-        "char_count": 35,
-        "line_count": 1,
-        "bbox": {
-          "x0": 0.0,
-          "x1": 612.0,
-          "top": 0.0,
-          "bottom": 12.0
-        },
-        "font_size": 10.0
-      },
-      {
-        "pid": "p0002",
-        "order": 2,
-        "page": 1,
-        "role": "section_heading",
-        "text": "Abstract",
-        "char_count": 8,
-        "line_count": 1,
-        "bbox": {
-          "x0": 0.0,
-          "x1": 612.0,
-          "top": 24.0,
-          "bottom": 36.0
-        },
-        "font_size": 10.0
-      },
-      {
-        "pid": "p0003",
-        "order": 3,
-        "page": 1,
-        "role": "body",
-        "text": "Long documents exceed the quadratic attention budget of a standard transformer. We introduce sparse attention, which attends to a fixed set of positions chosen by content rather than by distance. On three long-document benchmarks sparse attention matches dense attention quality while using 31% of the memory.",
-        "char_count": 309,
-        "line_count": 1,
-        "bbox": {
-          "x0": 0.0,
-          "x1": 612.0,
-          "top": 48.0,
-          "bottom": 60.0
-        },
-        "font_size": 10.0
-      },
-      {
-        "pid": "p0004",
-        "order": 4,
-        "page": 1,
-        "role": "section_heading",
-        "text": "1. Introduction",
-        "char_count": 15,
-        "line_count": 1,
-        "bbox": {
-          "x0": 0.0,
-          "x1": 612.0,
-          "top": 72.0,
-          "bottom": 84.0
-        },
-        "font_size": 10.0
-      },
-      {
-        "pid": "p0005",
-        "order": 5,
-        "page": 1,
-        "role": "body",
-        "text": "Dense attention compares every pair of tokens, so the cost grows quadratically with length. Previous work reduced this cost by truncating the context or by hashing tokens into buckets, but both approaches lose the ability to relate distant spans that share no surface form.",
-        "char_count": 273,
-        "line_count": 1,
-        "bbox": {
-          "x0": 0.0,
-          "x1": 612.0,
-          "top": 96.0,
-          "bottom": 108.0
-        },
-        "font_size": 10.0
-      }
-    ],
     "sections": [
       {
         "pid": "p0002",
@@ -134,58 +52,15 @@
     "tables": [],
     "captions": []
   },
-  "evidence": {
-    "p0001": {
+  "text": "Sparse Attention for Long Documents\nAbstract\nLong documents exceed the quadratic attention budget of a standard transformer. We introduce sparse attention, which attends to a fixed set of positions chosen by content rather than by distance. On three long-document benchmarks sparse attention matches dense attention quality while using 31% of the memory.\n1. Introduction\nDense attention compares every pair of tokens, so the cost grows quadratically with length. Previous work reduced this cost by truncating the context or by hashing tokens into buckets, but both approaches lose the ability to relate distant spans that share no surface form.",
+  "pages": [
+    {
       "page": 1,
-      "role": "title",
-      "bbox": {
-        "x0": 0.0,
-        "x1": 612.0,
-        "top": 0.0,
-        "bottom": 12.0
-      }
-    },
-    "p0002": {
-      "page": 1,
-      "role": "section_heading",
-      "bbox": {
-        "x0": 0.0,
-        "x1": 612.0,
-        "top": 24.0,
-        "bottom": 36.0
-      }
-    },
-    "p0003": {
-      "page": 1,
-      "role": "body",
-      "bbox": {
-        "x0": 0.0,
-        "x1": 612.0,
-        "top": 48.0,
-        "bottom": 60.0
-      }
-    },
-    "p0004": {
-      "page": 1,
-      "role": "section_heading",
-      "bbox": {
-        "x0": 0.0,
-        "x1": 612.0,
-        "top": 72.0,
-        "bottom": 84.0
-      }
-    },
-    "p0005": {
-      "page": 1,
-      "role": "body",
-      "bbox": {
-        "x0": 0.0,
-        "x1": 612.0,
-        "top": 96.0,
-        "bottom": 108.0
-      }
+      "block_count": 5,
+      "chars": 640,
+      "text": "Sparse Attention for Long Documents\nAbstract\nLong documents exceed the quadratic attention budget of a standard transformer. We introduce sparse attention, which attends to a fixed set of positions chosen by content rather than by distance. On three long-document benchmarks sparse attention matches dense attention quality while using 31% of the memory.\n1. Introduction\nDense attention compares every pair of tokens, so the cost grows quadratically with length. Previous work reduced this cost by truncating the context or by hashing tokens into buckets, but both approaches lose the ability to relate distant spans that share no surface form."
     }
-  },
+  ],
   "document": {
     "path": "/Users/mayueyao/Desktop/zuoye/bohrium/skills/reading-01/examples/example_input.txt",
     "backend": "text",
@@ -342,11 +217,12 @@
     "verification": null,
     "uncertainty": null
   },
+  "evidence": null,
   "output_contract_status": {
     "structure": "filled from `structure`",
     "blocks": "filled from `blocks`",
     "sections": "filled from `sections`",
-    "evidence": "filled from `evidence`",
+    "evidence": "not produced by this skill; left null rather than invented",
     "status": "filled from a top-level result field",
     "verification": "filled from `verification`",
     "uncertainty": "filled from `uncertainty`"

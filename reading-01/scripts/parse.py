@@ -499,16 +499,13 @@ def main(argv=None):
         )
     full_text = "\n\n".join(page["text"] for page in pages_model)
 
+    # `structure` describes the document's shape. The block list lives at the top
+    # level only: repeating it here doubled result.json for no gain.
     structure = {
         "document": document,
-        "blocks": blocks,
         "sections": sections,
         "tables": tables,
         "captions": figures,
-    }
-    evidence = {
-        b["pid"]: {"page": b["page"], "role": b["role"], "bbox": b["bbox"]}
-        for b in blocks
     }
     payload = {
         "structure": structure,
@@ -516,7 +513,6 @@ def main(argv=None):
         # should not have to reassemble it from blocks.
         "text": full_text,
         "pages": pages_model,
-        "evidence": evidence,
         "document": document,
         "blocks": blocks,
         "sections": sections,
@@ -549,6 +545,24 @@ def main(argv=None):
 
     result = emit.build(case, payload, SCHEMA, status, reason,
                         canonical_meta={"source": document})
+
+    # A very long paper can push result.json past a megabyte. When that happens,
+    # keep the contract-shaped summary and the first N blocks inline, and say
+    # where the complete model is. Truncation is announced, never silent.
+    MAX_RESULT_BYTES = 700 * 1024
+    encoded = len(json.dumps(result, ensure_ascii=False).encode("utf-8"))
+    if encoded > MAX_RESULT_BYTES and blocks:
+        keep = max(50, len(blocks) // 3)
+        result["blocks"] = blocks[:keep]
+        result["blocks_truncated"] = {
+            "kept": keep,
+            "total": len(blocks),
+            "reason": f"result.json would have been {encoded // 1024} KB",
+            "complete_model": "structure.json / paras.json",
+        }
+        result["verification"]["note"] = (
+            "blocks are truncated in result.json; the complete model is in structure.json"
+        )
     report = render_report(result, {"issue_count": len(issues), "gates": by_gate}, issues)
 
     emit.write_outputs(
