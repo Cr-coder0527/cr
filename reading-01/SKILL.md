@@ -8,6 +8,7 @@ description: >
   rows, mapping sections to pages, or answering "which page and which block does
   this text come from". Also use when an agent needs a trustworthy paragraph
   index before summarising, translating, extracting or quoting a PDF.
+  中文触发词：文献文档解析、科研 PDF 解析、双栏阅读顺序、表格与题注提取、章节层级识别、页面块锚点、页眉页脚剔除。
 ---
 
 # Paper structure parser

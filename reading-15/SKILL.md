@@ -7,6 +7,7 @@ description: >
   entity/relation structure, when claims about relations must be traceable to a
   sentence, or when auditing a graph for invented entities, dangling edges and
   relations inferred from co-occurrence rather than stated.
+  中文触发词：文献知识图谱构建、实体关系抽取、别名归一、来源绑定、图谱查询、增量更新。
 ---
 
 # Evidence-bound knowledge graph

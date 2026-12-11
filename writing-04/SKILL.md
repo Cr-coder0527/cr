@@ -7,6 +7,7 @@ description: >
   export BibTeX. Use when a paper needs its bibliography verified before
   submission, after inserting or deleting references, when numbering has drifted,
   or when the same work appears twice under different metadata.
+  中文触发词：参考文献与引用管理、引用插入位置、编号更新、文献去重、BibTeX 导出、正文与文末一致性。
 ---
 
 # Citation reconciler

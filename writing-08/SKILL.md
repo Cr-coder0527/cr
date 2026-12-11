@@ -7,6 +7,7 @@ description: >
   judgement. Use when writing or auditing a paper's opening sections, when related
   work has become per-paper paraphrase rather than a comparison, or when empty
   "widespread attention" scaffolding needs to be caught before review.
+  中文触发词：引言与相关工作写作、研究背景、相关工作分组比较、研究空白、贡献表述、引用覆盖。
 ---
 
 # Grounded introduction and related work

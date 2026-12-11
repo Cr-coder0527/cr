@@ -7,6 +7,7 @@ description: >
   section notes, or a reusable note that can be traced back to a page — and when a
   generic summary would be worthless because it cannot be checked. Also use to
   audit existing notes for invented numbers and unanchored claims.
+  中文触发词：文献总结与结构化笔记、论文卡片、章节笔记、研究问题/数据/方法/发现/局限、来源回链、可复用笔记。
 ---
 
 # Anchored reading notes

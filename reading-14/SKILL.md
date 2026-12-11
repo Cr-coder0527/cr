@@ -8,6 +8,7 @@ description: >
   where "the model says the paper claims X" is not acceptable and the paper text
   must be greppable against the claim. Also use to audit a set of claims for
   invented numbers, fabricated quotes and unsupported assertions.
+  中文触发词：Nanopublication、微型出版物、断言拆解、证据绑定、来源元数据、可机器读取结构、断言校验。
 ---
 
 # Nanopublication builder

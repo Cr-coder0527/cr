@@ -7,6 +7,7 @@ description: >
   errors, improving register, or auditing an edit for changed numbers, dropped
   negations, weakened hedging and paraphrased "before" text. Also use when someone
   needs a tracked-changes record they can check line by line.
+  中文触发词：学术语言润色、语法与句法修正、术语一致、学术语气、语义保持、修改记录、逐处理由。
 ---
 
 # Academic edit patch

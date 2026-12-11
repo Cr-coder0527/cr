@@ -7,6 +7,7 @@ description: >
   a methods section must be written from real experiment artifacts, when a paper is
   being prepared for submission and the numbers must match the run, or when auditing
   a draft for invented hyperparameters.
+  中文触发词：方法与实验章节写作、实验设置、参数与数据集、对照与重复、可复现性、限制条件。
 ---
 
 # Methods from config

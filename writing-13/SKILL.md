@@ -7,6 +7,7 @@ description: >
   and commands for reproducibility. Use before submitting a LaTeX manuscript, after
   editing a table or cross-reference, or when a build "worked" but produced ?? in the
   PDF.
+  中文触发词：LaTeX 写作与编译、公式与编号、表格列宽、交叉引用与参考文献、模板适配、编译错误定位。
 ---
 
 # LaTeX build checker
