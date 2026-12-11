@@ -29,10 +29,10 @@ confident empty answer.
 ## 1. Workflow
 
 ```bash
-python3 scripts/graph.py prepare --input /input/paper.pdf --case /input/case.json
+python3 /skills/weekly-skill/scripts/graph.py prepare --input /input/paper.pdf --case /input/case.json
 # model writes work/graph.json
-python3 scripts/graph.py validate        # exit 0 = no blockers, no majors
-python3 scripts/graph.py emit --case /input/case.json
+python3 /skills/weekly-skill/scripts/graph.py validate        # exit 0 = no blockers, no majors
+python3 /skills/weekly-skill/scripts/graph.py emit --case /input/case.json
 ```
 
 Outputs, `/app/output`: `result.json`, `graph.json`, `report.md`.

@@ -37,15 +37,15 @@ On top of that, three checks catch the failure that survives a real quote:
 
 ```bash
 # 1. build the paragraph model the pids refer to (deterministic, no model)
-python3 scripts/build.py prepare --input /input/paper.pdf --case /input/case.json
+python3 /skills/weekly-skill/scripts/build.py prepare --input /input/paper.pdf --case /input/case.json
 
 # 2. model writes work/assertions.json (or .jsonl) — one object per assertion
 
 # 3. check every assertion against the model
-python3 scripts/build.py validate            # exit 0 = no blockers
+python3 /skills/weekly-skill/scripts/build.py validate            # exit 0 = no blockers
 
 # 4. emit deliverables, mapped onto the case output_contract
-python3 scripts/build.py emit --case /input/case.json
+python3 /skills/weekly-skill/scripts/build.py emit --case /input/case.json
 ```
 
 Outputs in `/app/output`: `result.json`, `nanopubs.jsonl`, `report.md`.

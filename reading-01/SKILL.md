@@ -46,13 +46,35 @@ Not for: PDFs to be edited, forms, or slides.
 
 ## 3. Run
 
+> **Script paths.** The harness installs this skill at `/skills/weekly-skill`. The
+> commands below use that absolute path so they work from any working directory.
+> If the skill is mounted elsewhere, substitute the real root.
+
 ```bash
-python3 scripts/parse.py --input /input/paper.pdf --case /input/case.json
+python3 /skills/weekly-skill/scripts/parse.py --input /input/paper.pdf --case /input/case.json
 ```
 
 Deterministic, standard library plus one PDF backend. No model calls at all: a
 parse has a right answer, and asking a model to produce it would only make it
 unverifiable.
+
+## 3b. Final contract gate
+
+Before delivery, check that the artifact speaks the case's language:
+
+```bash
+python3 /skills/weekly-skill/scripts/check_result_contract.py \
+  --case /input/case.json --result /app/output/result.json --check-files
+```
+
+It verifies `case_id`, that every field the case declares is present, that the
+status uses the agreed vocabulary (`success`, `success_with_warnings`, `partial`,
+`failed`), and that every file listed under `deliverables` exists and is non-empty.
+It does not re-read the paper — it checks the artifact against the contract.
+
+`parse.py` also writes an honest stub `result.json` before it starts, so a run cut
+off by the execution budget still carries the contract fields and a truthful
+status instead of leaving nothing behind.
 
 ## 4. The block model
 
@@ -131,7 +153,7 @@ them without re-reading the report.
 
 ```bash
 WORK_DIR=/tmp/demo OUTPUT_DIR=/tmp/demo/out \
-  python3 scripts/parse.py --input examples/example_paper.pdf --case examples/example_case.json
+  python3 /skills/weekly-skill/scripts/parse.py --input examples/example_paper.pdf --case examples/example_case.json
 ```
 
 Observed on the fixtures in `benchmark/`:

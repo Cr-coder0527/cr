@@ -25,13 +25,13 @@ foundation.
 ```bash
 # 0. ALWAYS start here: write a complete, compilable main.tex from the case
 #    material. This guarantees a valid deliverable even if the model does nothing.
-python3 scripts/tex.py bootstrap --case /input/case.json --bib work/refs.bib
+python3 /skills/weekly-skill/scripts/tex.py bootstrap --case /input/case.json --bib work/refs.bib
 
 # 1. improve the prose with the model (optional, but this is where quality comes from)
 # 2. gate it
-python3 scripts/tex.py lint    --tex work/main.tex --bib work/refs.bib
-python3 scripts/tex.py compile --tex work/main.tex --bib work/refs.bib   # optional
-python3 scripts/tex.py emit    --tex work/main.tex --bib work/refs.bib --case /input/case.json
+python3 /skills/weekly-skill/scripts/tex.py lint    --tex work/main.tex --bib work/refs.bib
+python3 /skills/weekly-skill/scripts/tex.py compile --tex work/main.tex --bib work/refs.bib   # optional
+python3 /skills/weekly-skill/scripts/tex.py emit    --tex work/main.tex --bib work/refs.bib --case /input/case.json
 ```
 
 Outputs, `/app/output`: `result.json`, `main.tex`, `build_report.json`,

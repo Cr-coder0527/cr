@@ -469,6 +469,78 @@ def extract_pdftotext(path):
 
 # --------------------------------------------------------------------------
 # --------------------------------------------------------------------------
+# Backend: poppler pdftohtml -xml (coordinates + correct spacing)
+# --------------------------------------------------------------------------
+
+
+def extract_pdfhtml(path):
+    """Parse `pdftohtml -xml` output: one <text> run per positioned fragment.
+
+    poppler maps glyphs to Unicode itself, so this path avoids the two problems
+    that plague raw PDF parsing: missing space characters and unmapped CID fonts.
+    It also gives a real width for every run, which is what column detection and
+    the paragraph merge rules need.
+    """
+    proc = subprocess.run(
+        ["pdftohtml", "-xml", "-i", "-stdout", "-q", path],
+        capture_output=True, text=True, timeout=240,
+    )
+    if proc.returncode != 0 or "<page" not in proc.stdout:
+        raise RuntimeError(
+            f"pdftohtml failed or produced nothing: {proc.stderr.strip()[:200]}"
+        )
+    xml = proc.stdout
+    font_sizes = {}
+    for match in re.finditer(r'<fontspec\s+id="(\d+)"[^>]*size="([\d.]+)"', xml):
+        font_sizes[match.group(1)] = float(match.group(2))
+
+    pages = []
+    for page_no, page_match in enumerate(
+        re.finditer(r"<page\b([^>]*)>(.*?)</page>", xml, re.S), start=1
+    ):
+        attrs, body = page_match.group(1), page_match.group(2)
+        width = _attr(attrs, "width") or 612.0
+        height = _attr(attrs, "height") or 792.0
+        lines = []
+        for text_match in re.finditer(r"<text\b([^>]*)>(.*?)</text>", body, re.S):
+            tattrs, raw = text_match.group(1), text_match.group(2)
+            text = norm_ws(_unescape_xml(raw))
+            if not text:
+                continue
+            left = _attr(tattrs, "left") or 0.0
+            top = _attr(tattrs, "top") or 0.0
+            w = _attr(tattrs, "width") or 0.0
+            h = _attr(tattrs, "height") or 10.0
+            font_id = re.search(r'font="(\d+)"', tattrs)
+            size = font_sizes.get(font_id.group(1), 10.0) if font_id else h
+            lines.append(
+                _line_record(text, left, top, left + w, top + h, size, len(lines))
+            )
+        pages.append(
+            {
+                "page": page_no,
+                "width": width,
+                "height": height,
+                "gutter": None,
+                "lines": lines,
+                "chars": sum(len(line["text"]) for line in lines),
+            }
+        )
+    return pages
+
+
+def _attr(attrs, name):
+    match = re.search(name + r'="([-\d.]+)"', attrs or "")
+    return float(match.group(1)) if match else None
+
+
+def _unescape_xml(text):
+    return (text.replace("&lt;", "<").replace("&gt;", ">")
+                .replace("&quot;", '"').replace("&apos;", "'")
+                .replace("&amp;", "&"))
+
+
+# --------------------------------------------------------------------------
 # Backend: pure standard library (last resort, always available)
 # --------------------------------------------------------------------------
 
@@ -526,6 +598,7 @@ def extract_text_file(path):
 # repair and the table reconstruction need. PyMuPDF produces cleaner text on
 # some scans, so it is the first fallback rather than the default.
 BACKENDS = [
+    ("pdftohtml", extract_pdfhtml),
     ("pdfplumber", extract_pdfplumber),
     ("fitz", extract_fitz),
     ("pypdf", extract_pypdf),

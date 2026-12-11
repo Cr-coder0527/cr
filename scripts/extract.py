@@ -468,6 +468,76 @@ def extract_pdftotext(path):
 
 
 # --------------------------------------------------------------------------
+# --------------------------------------------------------------------------
+# Backend: poppler pdftohtml -xml (coordinates + correct spacing)
+# --------------------------------------------------------------------------
+
+
+def extract_pdfhtml(path):
+    """Parse `pdftohtml -xml` output: one <text> run per positioned fragment.
+
+    poppler maps glyphs to Unicode itself, so this path avoids the two problems
+    that plague raw PDF parsing: missing space characters and unmapped CID fonts.
+    It also gives a real width for every run, which is what column detection and
+    the paragraph merge rules need.
+    """
+    proc = subprocess.run(
+        ["pdftohtml", "-xml", "-i", "-stdout", "-q", path],
+        capture_output=True, text=True, timeout=240,
+    )
+    if proc.returncode != 0 or "<page" not in proc.stdout:
+        raise RuntimeError(
+            f"pdftohtml failed or produced nothing: {proc.stderr.strip()[:200]}"
+        )
+    xml = proc.stdout
+    font_sizes = {}
+    for match in re.finditer(r'<fontspec\s+id="(\d+)"[^>]*size="([\d.]+)"', xml):
+        font_sizes[match.group(1)] = float(match.group(2))
+
+    pages = []
+    for page_no, page_match in enumerate(
+        re.finditer(r"<page\b([^>]*)>(.*?)</page>", xml, re.S), start=1
+    ):
+        attrs, body = page_match.group(1), page_match.group(2)
+        width = _attr(attrs, "width") or 612.0
+        height = _attr(attrs, "height") or 792.0
+        lines = []
+        for text_match in re.finditer(r"<text\b([^>]*)>(.*?)</text>", body, re.S):
+            tattrs, raw = text_match.group(1), text_match.group(2)
+            text = norm_ws(_unescape_xml(raw))
+            if not text:
+                continue
+            left = _attr(tattrs, "left") or 0.0
+            top = _attr(tattrs, "top") or 0.0
+            w = _attr(tattrs, "width") or 0.0
+            h = _attr(tattrs, "height") or 10.0
+            font_id = re.search(r'font="(\d+)"', tattrs)
+            size = font_sizes.get(font_id.group(1), 10.0) if font_id else h
+            lines.append(
+                _line_record(text, left, top, left + w, top + h, size, len(lines))
+            )
+        pages.append(
+            {
+                "page": page_no,
+                "width": width,
+                "height": height,
+                "gutter": None,
+                "lines": lines,
+                "chars": sum(len(line["text"]) for line in lines),
+            }
+        )
+    return pages
+
+
+def _attr(attrs, name):
+    match = re.search(name + r'="([-\d.]+)"', attrs or "")
+    return float(match.group(1)) if match else None
+
+
+def _unescape_xml(text):
+    return (text.replace("&lt;", "<").replace("&gt;", ">")
+                .replace("&quot;", '"').replace("&apos;", "'")
+                .replace("&amp;", "&"))
 
 
 # --------------------------------------------------------------------------
@@ -478,19 +548,21 @@ def extract_pdftotext(path):
 def extract_purepdf(path):
     """Extract with the bundled stdlib-only PDF reader.
 
-    This backend exists so the skill still produces a text layer in a sandbox with
-    no PDF libraries and no poppler. It is honest about quality: a low printable
-    ratio raises instead of returning mojibake.
+    This backend exists so that the skill still produces a text layer in a
+    sandbox with no PDF libraries and no poppler. It is honest about quality: a
+    low printable-character ratio raises instead of returning mojibake.
     """
     import purepdf
 
     pages = purepdf.extract_pages(path)
-    text = "".join(line["text"] for page in pages for line in page.get("lines", []))
+    text = "".join(
+        line["text"] for page in pages for line in page.get("lines", [])
+    )
     if not text.strip():
         raise RuntimeError("pure-python extractor returned no text")
     ratio = purepdf.printable_ratio(text)
     if ratio < 0.75:
-        raise RuntimeError(f"pure-python output is not text (ratio {ratio:.2f})")
+        raise RuntimeError(f"pure-python output is not text (printable ratio {ratio:.2f})")
     return pages
 
 
@@ -526,6 +598,7 @@ def extract_text_file(path):
 # repair and the table reconstruction need. PyMuPDF produces cleaner text on
 # some scans, so it is the first fallback rather than the default.
 BACKENDS = [
+    ("pdftohtml", extract_pdfhtml),
     ("pdfplumber", extract_pdfplumber),
     ("fitz", extract_fitz),
     ("pypdf", extract_pypdf),
@@ -552,7 +625,13 @@ def run(source_path, prefer=None):
         return _fail(source_path, attempts, f"input file does not exist: {source_path}")
 
     ordered = BACKENDS
-    if prefer:
+    forced = os.environ.get("EXTRACT_BACKENDS")
+    if forced:
+        # EXTRACT_BACKENDS=purepdf forces one backend, which is how the
+        # dependency-free path is tested and how a deployment can pin behaviour.
+        wanted = [name.strip() for name in forced.split(",") if name.strip()]
+        ordered = [pair for pair in BACKENDS if pair[0] in wanted] or BACKENDS
+    elif prefer:
         ordered = [pair for pair in BACKENDS if pair[0] == prefer] + [
             pair for pair in BACKENDS if pair[0] != prefer
         ]
@@ -609,6 +688,11 @@ def _finish(pages, backend, attempts, source_path):
         report["warnings"].append(
             "text layer is thin or absent: treat as a scan; OCR or an honest "
             "partial status is required before translating"
+        )
+    if any(page.get("geometry_estimated") for page in pages):
+        report["warnings"].append(
+            "line geometry was estimated by the stdlib reader; two-column order "
+            "repair is approximate on this input"
         )
     if backend in {"pypdf", "pdftotext"}:
         report["warnings"].append(
