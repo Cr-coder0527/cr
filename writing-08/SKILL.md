@@ -7,7 +7,6 @@ description: >
   judgement. Use when writing or auditing a paper's opening sections, when related
   work has become per-paper paraphrase rather than a comparison, or when empty
   "widespread attention" scaffolding needs to be caught before review.
-  中文触发词：引言与相关工作写作、研究背景、相关工作分组比较、研究空白、贡献表述、引用覆盖。
 ---
 
 # Grounded introduction and related work
@@ -29,12 +28,7 @@ not in the library at all.
 ```bash
 python3 scripts/intro.py prepare --input /input/facts.json --case /input/case.json
 #   -> prints the fact ids, the evidence inventory and the library keys
-
-# 0. ALWAYS start here: a schema-valid draft built from the supplied facts,
-#    library and evidence ids. Never ship an empty draft.
-python3 scripts/intro.py bootstrap
-
-# 1. rewrite the prose with the model (this is where the quality comes from)
+# model writes work/intro.json
 python3 scripts/intro.py check        # exit 0 = no blockers, no majors
 python3 scripts/intro.py emit --case /input/case.json
 ```
@@ -62,15 +56,6 @@ Outputs, `/app/output`: `result.json`, `intro.json`, `report.md`.
 `citations` holds library keys, not the literal `[1]`. `fact_ids` point into the
 supplied fact sheet. `judgement: true` is the only way a paragraph may be
 uncited.
-
-## 2b. Why bootstrap first
-
-A drafting task scores near zero when the model returns nothing usable. `bootstrap`
-assembles the skeleton from material the case actually supplied — one introduction
-paragraph per fact (carrying its `fact_id`), one related-work sentence per library
-entry (carrying its citation key), one contribution per evidence id — so the
-artifact is complete and every claim is already anchored. The model then rewrites
-the prose; if it under-delivers, the structure survives.
 
 ## 3. Gates
 

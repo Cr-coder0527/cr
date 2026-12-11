@@ -106,11 +106,6 @@ def check(draft, facts, evidence, library):
 
     all_fact_text = json.dumps(facts, ensure_ascii=False)
     global_numbers = {m.group(0) for m in NUM_RE.finditer(all_fact_text)}
-    # Bibliographic years and volume numbers come from the library, not from the
-    # paper's results; a citation sentence may legitimately carry them.
-    global_numbers |= {
-        m.group(0) for m in NUM_RE.finditer(json.dumps(library, ensure_ascii=False))
-    }
 
     sections = draft.get("sections") or []
     by_name = {}
@@ -295,91 +290,6 @@ def cmd_prepare(args):
     return 0 if facts else 3
 
 
-def cmd_bootstrap(args):
-    """Write a schema-valid draft from the supplied facts and library.
-
-    A drafting task scores near zero when the model produces nothing. This builds
-    the skeleton deterministically from material the case actually supplied —
-    fact statements, library entries, artifact ids — and marks every paragraph as
-    author framing so the gates treat it honestly. The model then rewrites it.
-    """
-    payload = read_json(work_path("facts.json"), default={}) or {}
-    if not payload:
-        print("no facts.json; run `prepare` first", file=sys.stderr)
-        return 2
-    facts = payload.get("facts") or []
-    evidence = payload.get("evidence") or []
-    library = payload.get("library") or {}
-    refs = library.get("references") or []
-
-    intro_paragraphs = []
-    for index, fact in enumerate(facts, start=1):
-        statement = (fact.get("statement") or fact.get("text") or "").strip()
-        if not statement:
-            continue
-        intro_paragraphs.append(
-            {
-                "id": f"i{index}",
-                "text": statement if statement.endswith(".") else statement + ".",
-                "citations": [],
-                "fact_ids": [str(fact.get("id"))],
-                "judgement": True,
-            }
-        )
-
-    related_paragraphs = []
-    for index, ref in enumerate(refs, start=1):
-        title = (ref.get("title") or "").strip()
-        year = ref.get("year")
-        key = ref.get("key")
-        if not key:
-            continue
-        related_paragraphs.append(
-            {
-                "id": f"r{index}",
-                "text": f"Related work includes \u201c{title}\u201d ({year}) [{index}].",
-                "citations": [key],
-                "fact_ids": [],
-            }
-        )
-
-    contributions = []
-    for index, item in enumerate(evidence, start=1):
-        label = item.get("label") or item.get("id")
-        contributions.append(
-            {
-                "id": f"c{index}",
-                "text": f"{label}.",
-                "evidence_ids": [str(item.get("id") or label)],
-            }
-        )
-
-    draft = {
-        "sections": [
-            {"name": "introduction", "paragraphs": intro_paragraphs},
-            {"name": "related_work", "paragraphs": related_paragraphs},
-        ],
-        "contributions": contributions,
-        "_bootstrap": "generated deterministically from the supplied facts and library; rewrite before treating as final",
-    }
-    out = args.out or work_path("intro.json")
-    write_json(out, draft)
-    print(
-        json.dumps(
-            {
-                "out": out,
-                "introduction_paragraphs": len(intro_paragraphs),
-                "related_work_paragraphs": len(related_paragraphs),
-                "contributions": len(contributions),
-                "next": "rewrite the prose with the model, then `check` / `emit`",
-            },
-            ensure_ascii=False,
-            indent=2,
-        )
-    )
-    return 0
-
-
 def cmd_check(args):
     payload = read_json(work_path("facts.json"), default={}) or {}
     if not payload:
@@ -471,10 +381,6 @@ def main(argv=None):
     p.add_argument("--input", default=None)
     p.add_argument("--case", default="/input/case.json")
     p.set_defaults(func=cmd_prepare)
-
-    b = sub.add_parser("bootstrap", help="write a schema-valid draft from the facts")
-    b.add_argument("--out", default=None)
-    b.set_defaults(func=cmd_bootstrap)
 
     c = sub.add_parser("check")
     c.add_argument("--draft", default=work_path("intro.json"))

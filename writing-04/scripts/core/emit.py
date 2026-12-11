@@ -31,8 +31,6 @@ DEFAULT_ALIASES = {
     "structure": ["structure", "parse", "parsed", "document", "layout"],
     "document": ["document", "metadata", "source_info"],
     "blocks": ["blocks", "paragraphs", "spans", "segments"],
-    "text": ["text", "full_text", "fulltext", "document_text", "content"],
-    "pages": ["pages", "page_texts", "text_by_page"],
     "tables": ["tables", "table_cells", "grids"],
     "captions": ["captions", "figures", "figure_captions"],
     "sections": ["sections", "section_tree", "outline", "headings"],
