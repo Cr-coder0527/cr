@@ -423,21 +423,6 @@ def main(argv=None):
     import extract
     import segment
 
-    # Save an honest stub before doing any work. The execution budget can end the
-    # run at any moment; a contract-shaped file with a truthful status beats no
-    # file at all.
-    try:
-        stub = emit.build(
-            case,
-            {"structure": None, "blocks": []},
-            SCHEMA,
-            "partial",
-            "parse in progress at the time this file was written",
-        )
-        emit.write_outputs(args.out_dir, stub)
-    except Exception:
-        pass
-
     extraction = extract.run(source, prefer=args.prefer)
     segmentation = segment.run()
     paras = read_jsonl(work_path(PARAS_JSONL))
@@ -457,12 +442,6 @@ def main(argv=None):
     # coexist with a `success` claim.
     passed = blockers == 0 and majors == 0 and bool(blocks)
     status, reason = emit.status_from_gates(passed, coverage_ratio, bool(blocks))
-    if status == "success" and by_severity.get("minor"):
-        status = "success_with_warnings"
-        reason = (
-            "all gates passed; "
-            f"{by_severity['minor']} minor finding(s) listed for the reviewer"
-        )
 
     uncertainty = []
     if extraction.get("has_text_layer") is False:

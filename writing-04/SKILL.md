@@ -22,11 +22,11 @@ another tool can consume.
 ## 1. Workflow
 
 ```bash
-python3 /skills/weekly-skill/scripts/refs.py prepare --input /input/manuscript.txt --case /input/case.json
+python3 scripts/refs.py prepare --input /input/manuscript.txt --case /input/case.json
 #   -> writes work/body.txt and work/references_block.txt, prints what it found
 # model writes work/library.json
-python3 /skills/weekly-skill/scripts/refs.py check     # exit 0 = no blockers, no majors
-python3 /skills/weekly-skill/scripts/refs.py emit --case /input/case.json
+python3 scripts/refs.py check     # exit 0 = no blockers, no majors
+python3 scripts/refs.py emit --case /input/case.json
 ```
 
 Outputs, `/app/output`: `result.json`, `references.bib`, `library.json`,

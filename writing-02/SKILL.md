@@ -29,10 +29,10 @@ This skill models editing as a **patch**, which makes those changes visible:
 ## 1. Workflow
 
 ```bash
-python3 /skills/weekly-skill/scripts/edit.py prepare --input /input/manuscript.txt --case /input/case.json
+python3 scripts/edit.py prepare --input /input/manuscript.txt --case /input/case.json
 # model writes work/edits.json
-python3 /skills/weekly-skill/scripts/edit.py check       # exit 0 = no blockers, no majors
-python3 /skills/weekly-skill/scripts/edit.py emit --case /input/case.json
+python3 scripts/edit.py check       # exit 0 = no blockers, no majors
+python3 scripts/edit.py emit --case /input/case.json
 ```
 
 Outputs, `/app/output`: `result.json`, `revised.md`, `edits.json`, `report.md`.

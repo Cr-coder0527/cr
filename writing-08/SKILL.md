@@ -26,11 +26,11 @@ not in the library at all.
 ## 1. Workflow
 
 ```bash
-python3 /skills/weekly-skill/scripts/intro.py prepare --input /input/facts.json --case /input/case.json
+python3 scripts/intro.py prepare --input /input/facts.json --case /input/case.json
 #   -> prints the fact ids, the evidence inventory and the library keys
 # model writes work/intro.json
-python3 /skills/weekly-skill/scripts/intro.py check        # exit 0 = no blockers, no majors
-python3 /skills/weekly-skill/scripts/intro.py emit --case /input/case.json
+python3 scripts/intro.py check        # exit 0 = no blockers, no majors
+python3 scripts/intro.py emit --case /input/case.json
 ```
 
 Outputs, `/app/output`: `result.json`, `intro.json`, `report.md`.

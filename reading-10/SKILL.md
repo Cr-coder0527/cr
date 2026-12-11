@@ -26,11 +26,11 @@ jump from any claim to a block on a page.
 ## 1. Workflow
 
 ```bash
-python3 /skills/weekly-skill/scripts/notes.py prepare --input /input/paper.pdf --case /input/case.json
+python3 scripts/notes.py prepare --input /input/paper.pdf --case /input/case.json
 #   -> prints the real section list, so you note against the paper, not a template
 # model writes work/notes.json
-python3 /skills/weekly-skill/scripts/notes.py validate     # exit 0 = no blockers, no majors
-python3 /skills/weekly-skill/scripts/notes.py emit --case /input/case.json
+python3 scripts/notes.py validate     # exit 0 = no blockers, no majors
+python3 scripts/notes.py emit --case /input/case.json
 ```
 
 Outputs, `/app/output`: `result.json`, `notes.json`, `report.md`.

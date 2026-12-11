@@ -28,11 +28,11 @@ stays **missing** and is reported.
 ## 1. Workflow
 
 ```bash
-python3 /skills/weekly-skill/scripts/methods.py prepare --input /input/bundle --case /input/case.json
+python3 scripts/methods.py prepare --input /input/bundle --case /input/case.json
 #   -> prints how many numbers are available and a sample
 # model writes work/methods.json
-python3 /skills/weekly-skill/scripts/methods.py check        # exit 0 = no blockers, no majors
-python3 /skills/weekly-skill/scripts/methods.py emit --case /input/case.json
+python3 scripts/methods.py check        # exit 0 = no blockers, no majors
+python3 scripts/methods.py emit --case /input/case.json
 ```
 
 Outputs, `/app/output`: `result.json`, `methods.json`, `report.md`.
